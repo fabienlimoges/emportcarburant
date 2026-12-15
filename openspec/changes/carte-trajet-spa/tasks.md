@@ -7,7 +7,7 @@
 - [x] 1.2 Reprendre le HTML, le CSS et le JS de `emport-carburant.html` dans le projet, sans changer
   le comportement, et vérifier sur trois vols de référence que le bilan, le verdict et les
   indicateurs sont identiques à ceux de l'ancienne page
-- [ ] 1.3 Ajouter un workflow GitHub Actions qui construit et publie `dist/` sur GitHub Pages, et
+- [x] 1.3 Ajouter un workflow GitHub Actions qui construit et publie `dist/` sur GitHub Pages, et
   vérifier que l'application publiée s'ouvre
 - [x] 1.4 Remplacer `emport-carburant.html` par une redirection vers la racine, et vérifier qu'un
   ancien favori aboutit sur l'application
