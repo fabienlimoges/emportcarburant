@@ -2,29 +2,86 @@
 
 Outil d'aide à la préparation du bilan carburant pour la navigation en 3 étapes
 de l'exercice PPL. L'objectif est de garantir l'emport réglementaire au départ
-de la troisième étape.
+de la troisième étape. Une carte montre le trajet prévu, et la distance directe
+entre aérodromes est proposée à titre indicatif.
 
 **➡️ Application en ligne : https://fabienlimoges.github.io/emportcarburant/**
 
-Sur iPad / iPhone : ouvrir l'URL dans Safari → Partager → « Sur l'écran
-d'accueil » pour l'installer comme une app.
+Installation sur iPad / iPhone : ouvrir l'URL dans Safari → Partager → « Sur
+l'écran d'accueil ». L'application s'ouvre ensuite en plein écran avec sa propre
+icône. Sur ordinateur (Chrome, Edge), utiliser « Installer l'application » dans
+la barre d'adresse.
+
+Un accès réseau est nécessaire : fond de carte et base d'aérodromes sont chargés
+en ligne. L'ancienne adresse `emport-carburant.html` redirige vers l'application.
 
 ## Utilisation
-
-Ouvrir l'URL ci-dessus, ou `emport-carburant.html` dans un navigateur
-(double-clic). Aucune installation ni serveur nécessaire — le fichier peut
-aussi être copié tel quel sur chaque poste de l'aéroclub.
 
 - Champs encadrés = à remplir, le reste se calcule automatiquement.
 - Forfaits fixes : roulage 5 min et intégration terrain d'arrivée 10 min par étape.
 - Aléas en % de la conso, réglables étape par étape.
 - Étape 3 : plan de diversion, marge CDB, réserve finale (30 min jour / 45 min nuit)
   et quantité inutilisable.
+- Codes OACI : un code de 4 lettres absent de la base est signalé « Aérodrome
+  inconnu ». Au survol, un code connu affiche le nom du terrain.
+- Distances : dès que les deux aérodromes d'une étape sont connus, le champ
+  distance reçoit la **distance directe** (orthodromie, en NM). Elle reste
+  affichée sous le champ (« direct : N NM »). Saisir une autre valeur (route
+  par points tournants) la remplace et n'est plus jamais écrasée ; le bouton
+  « ↺ Distance calculée » remet la distance directe. La diversion part de
+  l'arrivée de l'étape 3.
+
+## Sources de données
+
+- **Aérodromes** : [OurAirports](https://ourairports.com/data/) (domaine public,
+  sans garantie d'exactitude). Le fichier mondial (`airports.csv`, ~4 Mo
+  compressés) est téléchargé à l'ouverture, puis seuls les aérodromes français
+  ayant un code OACI sont gardés en cache dans le navigateur pendant 24 h. Si le
+  téléchargement échoue, la dernière copie est utilisée ; sans copie, un message
+  l'indique et les distances se saisissent à la main.
+- **Fond de carte** : [OpenFreeMap](https://openfreemap.org) (données
+  © OpenStreetMap), sans clé ni couche aéronautique. Si la carte ne se charge
+  pas, le calcul carburant et les distances restent disponibles.
+
+## Développement
+
+Prérequis : Node.js 22.
+
+```bash
+npm install
+```
+
+```bash
+npm run dev
+```
+
+```bash
+npm test
+```
+
+```bash
+npm run build
+```
+
+`npm run dev` sert l'application sur http://localhost:5173. `npm test` lance les
+tests (`node --test`, dossier `test/`). `npm run build` produit le site statique
+dans `dist/`.
+
+Organisation : `index.html` (page), `src/main.js` (calcul et interface),
+`src/airports.js` (chargement de la base), `src/geo.js` (distance directe),
+`src/map.js` (carte MapLibre), `public/` (manifest, icônes, redirection).
+
+## Déploiement
+
+Le workflow `.github/workflows/deploy.yml` teste, construit et publie `dist/`
+sur GitHub Pages à chaque push sur `main` (ou à la main depuis l'onglet
+Actions). Prérequis, une seule fois : dans les réglages du dépôt, **Pages →
+Source → GitHub Actions**.
 
 ## Configurer la flotte
 
-La flotte est codée en dur dans `emport-carburant.html`, dans le bloc
-`⚙️ FLOTTE DU CLUB` en tête du `<script>` :
+La flotte est codée en dur dans `src/main.js`, dans le bloc
+`⚙️ FLOTTE DU CLUB` :
 
 ```javascript
 const FLEET = [
@@ -35,13 +92,12 @@ const FLEET = [
 
 Pour chaque avion : immatriculation, consommation horaire (L/h), carburant
 inutilisable (L) et capacité totale des réservoirs (L) — valeurs à reprendre
-du manuel de vol.
+du manuel de vol. Pousser sur `main` publie la nouvelle flotte.
 
-## Contenu
+## Version tableur
 
-- `emport-carburant.html` — l'application (fichier autonome).
-- `emport_carburant_ppl.xlsx` — version tableur (Numbers / Google Sheets),
-  antérieure à l'application ; l'application HTML est l'outil de référence.
+`emport_carburant_ppl.xlsx` — version tableur (Numbers / Google Sheets),
+antérieure à l'application ; l'application est l'outil de référence.
 
 ⚠️ Outil d'aide à la préparation — le commandant de bord reste responsable du
-bilan carburant.
+bilan carburant. Les distances directes sont indicatives.

@@ -2,10 +2,205 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="refresh" content="0; url=emport-carburant.html">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Emport Carburant PPL</title>
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Emport carbu">
+<meta name="theme-color" content="#1d5fbf">
+<link rel="stylesheet" href="/src/style.css">
 </head>
 <body>
-<p><a href="emport-carburant.html">Ouvrir l'outil d'emport carburant</a></p>
+<div class="wrap">
+  <div style="display:flex;align-items:flex-start;gap:12px;flex-wrap:wrap">
+    <h1>✈️ Emport carburant — Navigation 3 étapes (exercice PPL)</h1>
+    <button id="themeBtn" class="no-print" style="margin-left:auto" title="Basculer clair / sombre">🌙 Sombre</button>
+    <button id="resetBtn" class="no-print">↺ Réinitialiser le vol</button>
+  </div>
+  <div class="sub" style="font-weight:600;margin-bottom:2px">Référence NCO.OP.125</div>
+  <div class="sub">Objectif : garantir l'emport réglementaire au départ de la 3ᵉ étape.
+    Champs encadrés = à remplir · le reste se calcule automatiquement.</div>
+
+  <!-- ================= VUE CALCUL ================= -->
+  <div id="view-vol">
+    <div class="card">
+      <h2>Avion &amp; paramètres généraux</h2>
+      <div class="row">
+        <div>
+          <label for="plane">Avion</label>
+          <select id="plane"></select>
+        </div>
+        <div>
+          <label>Conso horaire (L/h)</label>
+          <div class="ro num" id="conso"></div>
+        </div>
+        <div>
+          <label>Inutilisable (L)</label>
+          <div class="ro num" id="inut"></div>
+        </div>
+        <div>
+          <label>Capacité réservoirs (L)</label>
+          <div class="ro num" id="capa"></div>
+        </div>
+      </div>
+      <div class="hint">Forfaits fixes : roulage 5 min et intégration terrain d'arrivée 10 min, par étape.</div>
+      <div class="hint no-print" id="adStatus" role="status"></div>
+    </div>
+
+    <div class="card no-print" style="margin-top:14px">
+      <h2>Trajet prévu</h2>
+      <div id="map" role="img" aria-label="Carte du trajet prévu"></div>
+    </div>
+
+    <!-- Étape 1 -->
+    <div class="card leg" data-leg="0">
+      <div class="leg-head"><span class="n">1</span><span class="route"></span>
+        <span class="tot num"></span></div>
+      <div class="row">
+        <div><label>De</label><input class="txt leg-de" value="LF" autocapitalize="characters"></div>
+        <div><label>Vers</label><input class="txt leg-to" value="LF" autocapitalize="characters"></div>
+        <div><label>Distance (NM)</label><input type="number" class="leg-dist" min="0"><div class="direct num"></div><button type="button" class="back-auto no-print" hidden title="Remettre la distance directe calculée">↺ Distance calculée</button></div>
+        <div><label>Vitesse sol (kt)</label><input type="number" class="leg-gs" value="95" min="1"></div>
+        <div><label>Aléas (%)</label><input type="number" class="leg-aleas" value="10" min="0"></div>
+      </div>
+      <div class="bar"></div>
+      <div class="legend"></div>
+      <div class="fuel-line"></div>
+    </div>
+
+    <!-- Étape 2 -->
+    <div class="card leg" data-leg="1">
+      <div class="leg-head"><span class="n">2</span><span class="route"></span>
+        <span class="tot num"></span></div>
+      <div class="row">
+        <div><label>De</label><input class="txt leg-de" value="LF" autocapitalize="characters"></div>
+        <div><label>Vers</label><input class="txt leg-to" value="LF" autocapitalize="characters"></div>
+        <div><label>Distance (NM)</label><input type="number" class="leg-dist" min="0"><div class="direct num"></div><button type="button" class="back-auto no-print" hidden title="Remettre la distance directe calculée">↺ Distance calculée</button></div>
+        <div><label>Vitesse sol (kt)</label><input type="number" class="leg-gs" value="100" min="1"></div>
+        <div><label>Aléas (%)</label><input type="number" class="leg-aleas" value="10" min="0"></div>
+      </div>
+      <div class="bar"></div>
+      <div class="legend"></div>
+      <div class="fuel-line"></div>
+    </div>
+
+    <!-- Étape 3 -->
+    <div class="card leg" data-leg="2">
+      <div class="leg-head"><span class="n">3</span><span class="route"></span>
+        <span class="tot num"></span></div>
+      <div class="row">
+        <div><label>De</label><input class="txt leg-de" value="LF" autocapitalize="characters"></div>
+        <div><label>Vers</label><input class="txt leg-to" value="LF" autocapitalize="characters"></div>
+        <div><label>Distance (NM)</label><input type="number" class="leg-dist" min="0"><div class="direct num"></div><button type="button" class="back-auto no-print" hidden title="Remettre la distance directe calculée">↺ Distance calculée</button></div>
+        <div><label>Vitesse sol (kt)</label><input type="number" class="leg-gs" value="90" min="1"></div>
+        <div><label>Aléas (%)</label><input type="number" class="leg-aleas" value="10" min="0"></div>
+      </div>
+      <div class="bar"></div>
+      <div class="legend"></div>
+      <div class="fuel-line"></div>
+
+      <div class="supp">
+        <h3>Plan de diversion</h3>
+        <div class="row">
+          <div><label for="divTo">Terrain de dégagement</label>
+            <input id="divTo" type="text" value="LF" class="txt" autocapitalize="characters"></div>
+          <div><label for="divDist">Distance diversion (NM)</label>
+            <input id="divDist" type="number" min="0"><div class="direct num"></div><button type="button" class="back-auto no-print" hidden title="Remettre la distance directe calculée">↺ Distance calculée</button></div>
+          <div><label for="divGs">Vitesse sol diversion (kt)</label>
+            <input id="divGs" type="number" value="90" min="1"></div>
+        </div>
+      </div>
+
+      <div class="supp">
+        <h3 style="color:var(--seg-marge)">Marge de sécurité</h3>
+        <div class="row">
+          <div><label for="marge">Marge CDB (min)</label>
+            <input id="marge" type="number" value="15" min="0" step="5"></div>
+        </div>
+      </div>
+
+      <div class="supp">
+        <h3 style="color:var(--seg-res)">Réserve finale réglementaire</h3>
+        <div class="row">
+          <div><label for="daynight">Jour / Nuit</label>
+            <select id="daynight">
+              <option value="30">Jour (réserve finale 30 min)</option>
+              <option value="45">Nuit (réserve finale 45 min)</option>
+            </select></div>
+        </div>
+      </div>
+
+      <div class="supp">
+        <div class="leg-head" style="margin-bottom:4px">
+          <span style="font-weight:700">Total suppléments étape 3</span>
+          <span class="tot num" id="suppTot"></span>
+        </div>
+        <div class="bar" id="suppBar"></div>
+        <div class="legend" id="suppLegend"></div>
+      </div>
+
+      <div class="supp">
+        <h3 style="color:var(--muted)">Quantité inutilisable</h3>
+        <div class="fuel-line" id="inutLine"></div>
+        <div class="fuel-line" id="suppFuel"></div>
+      </div>
+    </div>
+
+    <div class="card print-keep" style="margin-top:14px">
+        <h2>Bilan emport réglementaire au parking</h2>
+        <table class="breakdown">
+          <tbody>
+            <tr><td>Étape 1 (roulage + vol + intégration + aléas)</td><td class="num" id="bkLeg0"></td></tr>
+            <tr><td>Étape 2 (roulage + vol + intégration + aléas)</td><td class="num" id="bkLeg1"></td></tr>
+            <tr><td>Étape 3 (roulage + vol + intégration + aléas)</td><td class="num" id="bkLeg2"></td></tr>
+            <tr><td>Diversion vers <span id="bkDivName">–</span></td><td class="num" id="bkDiv"></td></tr>
+            <tr><td>Réserve finale réglementaire (<span id="bkResMin"></span>)</td><td class="num" id="bkRes"></td></tr>
+            <tr><td>Marge de sécurité CDB (<span id="bkMargeMin"></span>)</td><td class="num" id="bkMarge"></td></tr>
+            <tr><td>Quantité inutilisable (manuel de vol)</td><td class="num" id="bkInut"></td></tr>
+          </tbody>
+        </table>
+        <div class="kpis">
+          <div class="kpi big"><div class="v num" id="totalReq">–</div>
+            <div class="l">EMPORT RÉGLEMENTAIRE AU PARKING (arrondi au litre supérieur)</div></div>
+          <div class="kpi critical" style="grid-column:1/-1">
+            <div class="v num" id="minLeg3">–</div>
+            <div class="l">⚠️ MINI RÉGLEMENTAIRE à bord au départ de l'étape 3 (étape 3 + suppléments)</div></div>
+        </div>
+    </div>
+
+    <div class="card print-keep" style="margin-top:14px">
+        <h2>Indicateurs pilote</h2>
+        <div class="kpis">
+          <div class="kpi edit">
+            <input id="fob" type="number" value="110" min="0" step="1">
+            <div class="l">Quantité réelle mise dans l'avion (L) — à saisir</div>
+          </div>
+          <div class="kpi"><div class="v num" id="usable">–</div>
+            <div class="l">Carburant utilisable en vol<br>(réel à bord − inutilisable)</div></div>
+          <div class="kpi"><div class="v num" id="endurance">–</div>
+            <div class="l">Autonomie correspondante</div></div>
+          <div class="kpi"><div class="v num" id="maxFlight">–</div>
+            <div class="l">Durée max du vol<br>(autonomie − réserve finale)</div></div>
+        </div>
+        <div class="verdict" id="verdict"></div>
+        <div class="hint">Durée max du vol = autonomie − réserve finale réglementaire (30 min jour / 45 min nuit).</div>
+        <div class="actions no-print">
+          <button class="primary" onclick="window.print()">🖨️ Imprimer le bilan</button>
+        </div>
+    </div>
+
+    <div class="sub" style="margin-top:12px">
+      Hypothèses : roulage 5 min et intégration 10 min forfaitaires par étape · aléas en % de la conso,
+      réglables étape par étape · diversion, réserve finale (30 min jour / 45 min nuit) et marge CDB
+      comptées une seule fois, au titre de l'étape 3 · diversion sans aléas.
+      Outil d'aide à la préparation — le commandant de bord reste responsable du bilan carburant.
+    </div>
+  </div>
+
+</div>
+<script type="module" src="/src/main.js"></script>
 </body>
 </html>

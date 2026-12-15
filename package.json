@@ -1,0 +1,17 @@
+{
+  "name": "emport-carburant",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "node --test"
+  },
+  "devDependencies": {
+    "vite": "^8.4.4"
+  },
+  "dependencies": {
+    "maplibre-gl": "^6.22.0"
+  }
+}

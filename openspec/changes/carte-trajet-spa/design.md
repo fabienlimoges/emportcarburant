@@ -60,8 +60,12 @@ Au démarrage :
 1. Si le cache local (`localStorage`) contient une liste France datée de moins de 24 h, elle est
    utilisée sans appel réseau.
 2. Sinon, l'application télécharge `https://davidmegginson.github.io/ourairports-data/airports.csv`,
-   le lit, ne garde que les lignes avec `iso_country = FR` et un `icao_code` non vide, puis stocke
-   `{ date, aerodromes: { "LFXX": [lat, lon, "Nom"] } }` dans le cache.
+   le lit, ne garde que les lignes avec `iso_country = FR` et un code OACI, puis stocke
+   `{ date, aerodromes: { "LFXX": [lat, lon, "Nom"] } }` dans le cache. Le code OACI est lu dans
+   `gps_code`, à défaut dans `icao_code`, et doit faire 4 lettres. OurAirports ne remplit
+   `icao_code` que pour environ 200 aérodromes français, alors que `gps_code` reprend le code OACI
+   dès qu'il existe : c'est le cas d'environ 440 terrains, dont LFFK et LFPZ. Les codes locaux
+   comme `LF51` sont exclus.
 3. Si le téléchargement échoue, l'application utilise le cache même s'il a plus de 24 h. Sans
    cache, la base est déclarée indisponible (voir la spec `referentiel-aerodromes`).
 
