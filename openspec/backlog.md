@@ -1,8 +1,7 @@
 # Backlog
 
 Remarques et idées à traiter plus tard, chacune par un change dédié. Une entrée par point : le
-constat, où il se trouve, la spec concernée et l'état. Une entrée traitée est supprimée et
-remplacée par le nom du change qui l'a prise en charge.
+constat, où il se trouve, la spec concernée et l'état. Une entrée traitée est supprimée.
 
 ## Verdict comparé au total non arrondi
 
@@ -28,16 +27,9 @@ remplacée par le nom du change qui l'a prise en charge.
 - **Constat** : la réinitialisation vide les vitesses sol alors qu'elles sont pré-remplies à
   l'ouverture (95, 100, 90 kt), et ne remet pas à leur valeur par défaut la marge CDB, le choix
   jour/nuit ni la quantité à bord.
-- **Où** : `src/main.js:258-267`
+- **Où** : `src/main.js:272-281`
 - **Spec** : `divers/edition-vol` (Effet de la réinitialisation)
 - **État** : à décider
-
-## Étapes non enchaînées
-
-- **Constat** : le départ d'une étape n'est pas repris de l'arrivée de l'étape précédente ; le
-  pilote ressaisit chaque code.
-- **Spec** : `trajet/saisie-etapes` (Étapes indépendantes)
-- **État** : idée d'évolution
 
 ## Impression sans la carte ni les étapes
 

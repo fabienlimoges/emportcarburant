@@ -249,6 +249,20 @@ document.addEventListener("input", e => {
   if (e.target.matches(".leg-dist,#divDist")) e.target.dataset.mode = "manual";
 });
 document.addEventListener("input", compute);
+// Chained legs on commit (blur after edit, or Enter): arrival -> next departure, leg 1 departure -> leg 3
+// arrival (round trip). Script-set values fire no event, so nothing cascades.
+document.addEventListener("change", e => {
+  const card = e.target.closest(".leg");
+  if (!card) return;
+  const i = +card.dataset.leg;
+  const leg = n => document.querySelector(`.leg[data-leg="${n}"]`);
+  let target = null;
+  if (e.target.matches(".leg-to") && i < 2) target = leg(i + 1).querySelector(".leg-de");
+  else if (e.target.matches(".leg-de") && i === 0) target = leg(2).querySelector(".leg-to");
+  if (!target) return;
+  target.value = e.target.value;
+  compute();
+});
 document.addEventListener("click", e => {
   if (!e.target.classList.contains("back-auto")) return;
   delete e.target.parentElement.querySelector("input").dataset.mode;

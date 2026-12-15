@@ -17,14 +17,6 @@ pour les étapes 1, 2 et 3, et les aléas 10 %.
 - **THEN** les champs De et Vers des trois étapes contiennent « LF »
 - **AND** les vitesses sol valent 95, 100 et 90 kt et les aléas 10 %
 
-### Requirement: Étapes indépendantes
-Les champs d'une étape MUST NOT être remplis à partir d'une autre étape : le départ d'une étape n'est
-pas repris de l'arrivée de l'étape précédente.
-
-#### Scenario: Arrivée de l'étape 1 saisie
-- **WHEN** le pilote saisit LFOB dans le champ Vers de l'étape 1
-- **THEN** le champ De de l'étape 2 reste inchangé
-
 ### Requirement: Codes aérodrome en majuscules
 Les champs aérodrome (De, Vers, terrain de dégagement) SHALL convertir la saisie en majuscules au fil
 de la frappe.
@@ -72,3 +64,42 @@ bouton de validation.
 #### Scenario: Modification d'une distance
 - **WHEN** le pilote modifie la distance de l'étape 1
 - **THEN** le carburant de l'étape 1, le bilan et le verdict sont mis à jour sans autre action
+
+### Requirement: Départ repris de l'arrivée précédente
+Quand le pilote valide le champ Vers de l'étape 1 ou 2 (perte de focus après modification, ou touche
+Entrée), le champ De de l'étape suivante SHALL prendre la même valeur, en écrasant son contenu. La
+recopie MUST NOT avoir lieu à chaque frappe. Une modification du champ De de l'étape 2 ou 3 MUST NOT
+modifier l'étape précédente.
+
+#### Scenario: Arrivée de l'étape 1 validée
+- **WHEN** le pilote saisit LFOB dans le champ Vers de l'étape 1 puis quitte le champ
+- **THEN** le champ De de l'étape 2 contient LFOB
+- **AND** l'en-tête, la distance indicative et la carte de l'étape 2 sont mis à jour
+
+#### Scenario: Départ suivant déjà saisi
+- **WHEN** le champ De de l'étape 3 contient LFAQ et le pilote valide LFOJ dans le champ Vers de
+  l'étape 2
+- **THEN** le champ De de l'étape 3 contient LFOJ
+
+#### Scenario: Pendant la frappe
+- **WHEN** le pilote a tapé « LFO » dans le champ Vers de l'étape 1 sans quitter le champ
+- **THEN** le champ De de l'étape 2 est inchangé
+
+#### Scenario: Départ modifié ensuite
+- **WHEN** le champ De de l'étape 2 a été rempli avec LFOB, puis le pilote y saisit LFOP et quitte
+  le champ
+- **THEN** le champ Vers de l'étape 1 contient toujours LFOB
+
+### Requirement: Vol en boucle
+Quand le pilote valide le champ De de l'étape 1, le champ Vers de l'étape 3 SHALL prendre la même
+valeur, en écrasant son contenu : le vol revient à son terrain de départ. Une modification du champ
+Vers de l'étape 3 MUST NOT modifier l'étape 1.
+
+#### Scenario: Départ de l'étape 1 validé
+- **WHEN** le pilote saisit LFPN dans le champ De de l'étape 1 puis quitte le champ
+- **THEN** le champ Vers de l'étape 3 contient LFPN
+- **AND** la distance indicative de l'étape 3 et celle de la diversion sont recalculées
+
+#### Scenario: Arrivée de l'étape 3 modifiée ensuite
+- **WHEN** le pilote saisit LFPT dans le champ Vers de l'étape 3 puis quitte le champ
+- **THEN** le champ De de l'étape 1 est inchangé
