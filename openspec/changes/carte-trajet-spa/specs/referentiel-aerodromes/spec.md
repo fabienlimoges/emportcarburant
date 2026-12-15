@@ -19,17 +19,44 @@ son code, sa latitude, sa longitude et son nom. Les aérodromes sans code OACI M
 - **WHEN** un terrain français n'a pas de code OACI dans la source
 - **THEN** il ne figure pas dans la base
 
-### Requirement: Recherche sans réseau
-La recherche d'un aérodrome par son code MUST fonctionner sans appel réseau au moment de la saisie.
+### Requirement: Chargement à l'ouverture avec cache d'un jour
+Le système SHALL charger la base depuis la source à l'ouverture de l'application, sauf si une copie
+locale de moins de 24 heures existe. Dans ce cas, il MUST l'utiliser sans appel réseau.
 
-#### Scenario: Fournisseur de carte indisponible
-- **WHEN** le service de carte est inaccessible et que l'utilisateur saisit un code connu
-- **THEN** le système retrouve tout de même l'aérodrome
+#### Scenario: Première ouverture
+- **WHEN** l'utilisateur ouvre l'application sans copie locale de la base
+- **THEN** la base est téléchargée, puis gardée en copie locale
+
+#### Scenario: Réouverture dans la journée
+- **WHEN** l'utilisateur rouvre l'application moins de 24 heures après le dernier chargement
+- **THEN** la base est lue depuis la copie locale, sans téléchargement
+
+#### Scenario: Copie locale expirée
+- **WHEN** l'utilisateur ouvre l'application plus de 24 heures après le dernier chargement
+- **THEN** la base est téléchargée de nouveau et la copie locale est remplacée
+
+### Requirement: Repli en cas d'échec du chargement
+Si le téléchargement échoue, le système SHALL utiliser la copie locale existante, quel que soit son
+âge.
+
+#### Scenario: Source injoignable avec copie ancienne
+- **WHEN** le téléchargement échoue et qu'une copie locale de plus de 24 heures existe
+- **THEN** le système utilise cette copie locale
+
+### Requirement: Base indisponible
+Sans base ni copie locale, le système SHALL afficher que la base d'aérodromes est indisponible, et
+MUST NOT signaler de code inconnu. Le calcul carburant et la saisie manuelle des distances restent
+possibles.
+
+#### Scenario: Première ouverture sans réseau vers la source
+- **WHEN** le téléchargement échoue et qu'aucune copie locale n'existe
+- **THEN** un message indique que la base d'aérodromes est indisponible
+- **AND** aucun champ aérodrome n'est signalé inconnu et le bilan carburant reste calculé
 
 ### Requirement: Signalement d'un code inconnu
-Un champ aérodrome (De, Vers, Diversion) contenant 4 caractères absents de la base SHALL être
-signalé en erreur, avec le message « Aérodrome inconnu ». Un code de moins de 4 caractères MUST NOT
-être signalé.
+Lorsque la base est disponible, un champ aérodrome (De, Vers, Diversion) contenant 4 caractères
+absents de la base SHALL être signalé en erreur, avec le message « Aérodrome inconnu ». Un code de
+moins de 4 caractères MUST NOT être signalé.
 
 #### Scenario: Code complet inconnu
 - **WHEN** l'utilisateur saisit LFZZ, absent de la base
@@ -42,3 +69,7 @@ signalé en erreur, avec le message « Aérodrome inconnu ». Un code de moins d
 #### Scenario: Correction du code
 - **WHEN** l'utilisateur remplace un code inconnu par un code connu
 - **THEN** le signalement d'erreur disparaît
+
+#### Scenario: Base chargée après la saisie
+- **WHEN** l'utilisateur a saisi des codes avant la fin du chargement de la base
+- **THEN** les codes sont vérifiés dès que la base est disponible

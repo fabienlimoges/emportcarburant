@@ -12,13 +12,13 @@ briefing et aide à la saisie.
 
 - **BREAKING** : l'outil n'est plus une page HTML autonome copiable sur un poste. Il devient une
   SPA installable, construite avec un outil de build et hébergée sur GitHub Pages. Elle demande un
-  accès réseau pour la carte.
+  accès réseau pour la carte et la base d'aérodromes.
 - Ajout d'une base d'aérodromes français ayant un code OACI, avec leurs coordonnées. Elle est
-  extraite d'OurAirports (domaine public) et intégrée à l'application lors de la construction.
+  téléchargée depuis OurAirports (domaine public) à l'ouverture de l'application et gardée en cache
+  local un jour.
 - Ajout d'une carte qui affiche les aérodromes saisis, les trois étapes et la branche de diversion,
-  sur un fond aéronautique OpenAIP.
-- Ajout d'un relais côté serveur qui garde la clé API OpenAIP confidentielle et met les tuiles en
-  cache.
+  sur un fond de carte OpenStreetMap (OpenFreeMap), sans couche aéronautique. Le service ne demande
+  aucune clé, donc aucun composant serveur n'est nécessaire.
 - Pré-remplissage de la distance de chaque étape et de la diversion avec la distance directe
   (orthodromique), à titre indicatif. Le pilote peut la remplacer par sa propre valeur, et la
   distance directe reste affichée à côté du champ.
@@ -26,16 +26,19 @@ briefing et aide à la saisie.
   service worker ni de mode hors ligne.
 - Le calcul carburant (forfaits, aléas, suppléments étape 3, bilan, verdict) reste inchangé.
 
-Hors périmètre : points tournants et distance qui en tient compte, mode hors ligne, aérodromes sans
-code OACI.
+Hors périmètre :
+- couche aéronautique (espaces, zones), qu'elle vienne d'OpenAIP ou du SCAN OACI de l'IGN ;
+- points tournants et distance qui en tient compte ;
+- mode hors ligne ;
+- aérodromes sans code OACI.
 
 ## Capabilities
 
 ### New Capabilities
-- `referentiel-aerodromes` : base des aérodromes français ayant un code OACI, avec leurs coordonnées,
-  et recherche d'un aérodrome par son code.
-- `carte-trajet` : affichage sur une carte aéronautique des aérodromes, des étapes et de la branche
-  de diversion, mis à jour au fil de la saisie, avec l'attribution des sources.
+- `referentiel-aerodromes` : chargement de la base des aérodromes français ayant un code OACI, avec
+  leurs coordonnées, et recherche d'un aérodrome par son code.
+- `carte-trajet` : affichage sur une carte des aérodromes, des étapes et de la branche de
+  diversion, mis à jour au fil de la saisie, avec l'attribution des sources.
 - `distance-indicative` : calcul de la distance directe entre deux aérodromes, pré-remplissage du
   champ distance, remplacement par le pilote et retour à la valeur calculée.
 - `application-installable` : installation de l'application sur l'écran d'accueil d'une tablette ou
@@ -49,9 +52,7 @@ code OACI.
 - `emport-carburant.html` est découpé en projet de build (HTML, CSS, JS). Sa logique de calcul est
   reprise telle quelle. `index.html` (redirection) est remplacé par le point d'entrée de la SPA.
 - Nouvelles dépendances : un outil de build et une bibliothèque de carte vectorielle.
-- Nouveau composant hors du navigateur : le relais de tuiles, avec la clé API OpenAIP stockée
-  en secret.
-- Nouvelle étape de build : extraction des aérodromes français depuis le CSV d'OurAirports.
-- Données OpenAIP sous licence CC BY-NC 4.0 : usage non commercial seulement, avec un lien
-  d'attribution vers openaip.net.
+- Dépendances réseau à l'exécution : tuiles OpenFreeMap et CSV OurAirports, les deux sans clé et
+  sans garantie de service.
+- Attribution « © OpenStreetMap » obligatoire sur la carte.
 - Le README est à mettre à jour : utilisation, déploiement, configuration de la flotte.

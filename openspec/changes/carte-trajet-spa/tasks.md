@@ -22,14 +22,23 @@
 
 ## 3. Base d'aérodromes
 
-- [ ] 3.1 Écrire le script Node qui télécharge `airports.csv` d'OurAirports, filtre
-  `iso_country = FR` avec un `icao_code` non vide et produit le JSON compact versionné.
-  Vérifier que le JSON contient LFPG, LFFK et LFPZ et aucune entrée sans code OACI
-- [ ] 3.2 Ajouter la fonction de recherche par code et le signalement « Aérodrome inconnu » sur les
-  champs De, Vers et Diversion, sur le modèle de `checkGs`. Vérifier manuellement LFZZ (en
-  erreur), LFP (pas d'erreur) et LFPG (pas d'erreur)
-- [ ] 3.3 Documenter dans le README la commande de rafraîchissement des données et l'attribution
-  OurAirports
+- [ ] 3.1 Écrire la fonction pure qui lit le CSV d'OurAirports (champs entre guillemets contenant
+  des virgules) et ne garde que `iso_country = FR` avec un `icao_code` non vide. Vérifier avec un
+  test `node --test` sur un extrait de CSV : nom entre guillemets avec virgule, ligne sans code
+  OACI exclue, ligne hors de France exclue
+- [ ] 3.2 Implémenter le chargement à l'ouverture avec le cache local d'un jour et le repli sur la
+  copie expirée en cas d'échec. Vérifier dans les outils du navigateur : premier chargement
+  (requête vers le CSV), réouverture (aucune requête), réseau coupé avec copie (base utilisée),
+  et que LFPG, LFFK et LFPZ sont présents
+- [ ] 3.3 Afficher l'indicateur de chargement et le message « base d'aérodromes indisponible »
+  quand aucune copie n'existe, puis vérifier, réseau coupé et cache vidé, que le message
+  s'affiche et que le bilan reste calculé
+- [ ] 3.4 Ajouter la recherche par code et le signalement « Aérodrome inconnu » sur les champs De,
+  Vers et Diversion, sur le modèle de `checkGs`, sans signalement tant que la base n'est pas
+  disponible. Vérifier LFZZ (en erreur), LFP (pas d'erreur), LFPG (pas d'erreur) et des codes
+  saisis avant la fin du chargement
+- [ ] 3.5 Documenter dans le README la source OurAirports, le cache d'un jour et l'absence de
+  garantie des données
 
 ## 4. Distance indicative
 
@@ -43,32 +52,25 @@
 - [ ] 4.3 Ajouter l'action de retour au calcul et la remise en mode `auto` lors de la
   réinitialisation, puis vérifier les scénarios correspondants de la spec
 
-## 5. Relais de tuiles OpenAIP
+## 5. Carte du trajet
 
-- [ ] 5.1 Créer le Cloudflare Worker (transmission vers `api.tiles.openaip.net` avec la clé lue
-  depuis un secret, réécriture des URL du style, cache, filtrage sur l'origine) et vérifier avec
-  `curl` qu'une tuile est renvoyée, que la clé n'apparaît dans aucune réponse et qu'une origine
-  étrangère est refusée
-- [ ] 5.2 Documenter dans le README le déploiement du Worker et la gestion du secret, puis vérifier
-  que la procédure fonctionne depuis un poste vierge
-
-## 6. Carte du trajet
-
-- [ ] 6.1 Intégrer MapLibre avec le style OpenAIP servi par le relais et l'attribution OpenAIP et
-  OurAirports, puis vérifier que la carte s'affiche sur la France avec le lien vers openaip.net
-- [ ] 6.2 Appeler `updateMap()` depuis `compute()` : points, segments numérotés, diversion en
+- [ ] 5.1 Intégrer MapLibre avec le style OpenFreeMap « liberty » et vérifier que la carte
+  s'affiche sur la France avec la mention « © OpenStreetMap »
+- [ ] 5.2 Appeler `updateMap()` depuis `compute()` : points, segments numérotés, diversion en
   pointillés et recadrage sur le trajet. Vérifier les scénarios de la spec `carte-trajet`
   (trajet complet, étape incomplète, changement de destination, réinitialisation)
-- [ ] 6.3 Vérifier qu'en coupant le relais, le bilan carburant et les distances indicatives restent
-  calculés
+- [ ] 5.3 Vérifier qu'en bloquant `tiles.openfreemap.org` dans les outils du navigateur, le bilan
+  carburant et les distances indicatives restent calculés
 
-## 7. Vérification d'ensemble
+## 6. Vérification d'ensemble
 
-- [ ] 7.1 Sur iPad et sur un PC du club, saisir un vol complet en trois étapes avec diversion et
+- [ ] 6.1 Sur iPad et sur un PC du club, saisir un vol complet en trois étapes avec diversion et
   vérifier la carte, les distances, les signalements, le bilan et l'installation
 
 ## Workflow follow-up
 
 - TODO (reporté, voir design.md, Open Questions) : spécifier le comportement quand la distance
   saisie est plus courte que la distance directe, dans un change à part.
+- TODO (reporté, voir design.md, Open Questions) : ajouter une couche aéronautique (OpenAIP ou
+  SCAN OACI de l'IGN), dans un change à part.
 - Archiver le change une fois la vérification d'ensemble faite.

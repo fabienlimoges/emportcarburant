@@ -2,17 +2,18 @@
 
 ## Purpose
 
-Représente le trajet prévu sur une carte aéronautique pour contrôler visuellement la saisie et
-servir de support au briefing.
+Représente le trajet prévu sur une carte pour contrôler visuellement la saisie et servir de support
+au briefing.
 
 ## ADDED Requirements
 
-### Requirement: Fond de carte aéronautique
-La carte SHALL afficher un fond aéronautique montrant les espaces aériens et les aérodromes.
+### Requirement: Fond de carte
+La carte SHALL afficher un fond de carte routier et topographique couvrant la France, sans couche
+aéronautique.
 
 #### Scenario: Ouverture de l'application
 - **WHEN** l'utilisateur ouvre l'application avec un accès réseau
-- **THEN** la carte affiche le fond aéronautique sur la France
+- **THEN** la carte affiche le fond de carte sur la France
 
 ### Requirement: Tracé des étapes
 La carte SHALL afficher un point pour chaque aérodrome connu saisi et un segment pour chaque étape
@@ -47,16 +48,17 @@ cadrer l'ensemble des aérodromes connus du trajet.
 - **THEN** la carte ne montre plus aucun point ni segment
 
 ### Requirement: Attribution des sources
-La carte MUST afficher l'attribution des sources de données, avec un lien vers openaip.net.
+La carte MUST afficher l'attribution « © OpenStreetMap » des données du fond de carte.
 
 #### Scenario: Affichage de la carte
 - **WHEN** la carte est affichée
-- **THEN** une mention d'attribution avec un lien vers openaip.net est visible
+- **THEN** la mention « © OpenStreetMap » est visible
 
 ### Requirement: Calcul indépendant de la carte
-L'indisponibilité de la carte MUST NOT empêcher le calcul carburant ni le calcul des distances
-indicatives.
+L'indisponibilité du fond de carte MUST NOT empêcher le calcul carburant ni le calcul des
+distances indicatives.
 
-#### Scenario: Service de carte en panne
-- **WHEN** les tuiles de carte ne peuvent pas être chargées
+#### Scenario: Service de fond de carte en panne
+- **WHEN** les tuiles du fond de carte ne peuvent pas être chargées et que la base d'aérodromes est
+  disponible
 - **THEN** le bilan carburant et les distances indicatives restent calculés
