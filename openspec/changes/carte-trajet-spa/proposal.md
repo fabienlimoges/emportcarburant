@@ -37,11 +37,11 @@ Hors périmètre :
 ### New Capabilities
 - `referentiel-aerodromes` : chargement de la base des aérodromes français ayant un code OACI, avec
   leurs coordonnées, et recherche d'un aérodrome par son code.
-- `carte-trajet` : affichage sur une carte des aérodromes, des étapes et de la branche de
+- `trajet/carte` : affichage sur une carte des aérodromes, des étapes et de la branche de
   diversion, mis à jour au fil de la saisie, avec l'attribution des sources.
-- `distance-indicative` : calcul de la distance directe entre deux aérodromes, pré-remplissage du
+- `trajet/distance-indicative` : calcul de la distance directe entre deux aérodromes, pré-remplissage du
   champ distance, remplacement par le pilote et retour à la valeur calculée.
-- `application-installable` : installation de l'application sur l'écran d'accueil d'une tablette ou
+- `divers/application-installable` : installation de l'application sur l'écran d'accueil d'une tablette ou
   d'un ordinateur.
 
 ### Modified Capabilities

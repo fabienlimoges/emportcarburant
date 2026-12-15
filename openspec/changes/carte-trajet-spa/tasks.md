@@ -48,7 +48,7 @@
   vérifier que le test passe
 - [x] 4.2 Implémenter les modes `auto` et `manuel` des champs distance (étapes et diversion), la
   suppression des valeurs par défaut en dur et l'affichage « direct : N NM ». Vérifier les
-  scénarios de la spec `distance-indicative` (pré-remplissage, vidage, valeur manuelle
+  scénarios de la spec `trajet/distance-indicative` (pré-remplissage, vidage, valeur manuelle
   conservée après un changement d'aérodrome)
 - [x] 4.3 Ajouter l'action de retour au calcul et la remise en mode `auto` lors de la
   réinitialisation, puis vérifier les scénarios correspondants de la spec
@@ -58,7 +58,7 @@
 - [x] 5.1 Intégrer MapLibre avec le style OpenFreeMap « liberty » et vérifier que la carte
   s'affiche sur la France avec la mention « © OpenStreetMap »
 - [x] 5.2 Appeler `updateMap()` depuis `compute()` : points, segments numérotés, diversion en
-  pointillés et recadrage sur le trajet. Vérifier les scénarios de la spec `carte-trajet`
+  pointillés et recadrage sur le trajet. Vérifier les scénarios de la spec `trajet/carte`
   (trajet complet, étape incomplète, changement de destination, réinitialisation)
 - [x] 5.3 Vérifier qu'en bloquant `tiles.openfreemap.org` dans les outils du navigateur, le bilan
   carburant et les distances indicatives restent calculés
