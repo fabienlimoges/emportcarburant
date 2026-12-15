@@ -37,10 +37,6 @@ Chacune des trois étapes SHALL comporter les champs De, Vers, Distance (NM), Vi
 Aléas (%). À l'ouverture, De et Vers SHALL valoir « LF », la vitesse sol SHALL valoir 95, 100 et 90 kt
 pour les étapes 1, 2 et 3, et les aléas 10 %.
 
-##### Requirement: Étapes indépendantes
-Les champs d'une étape MUST NOT être remplis à partir d'une autre étape : le départ d'une étape n'est
-pas repris de l'arrivée de l'étape précédente.
-
 ##### Requirement: Codes aérodrome en majuscules
 Les champs aérodrome (De, Vers, terrain de dégagement) SHALL convertir la saisie en majuscules au fil
 de la frappe.
@@ -62,6 +58,17 @@ La diversion part de l'arrivée de l'étape 3.
 ##### Requirement: Recalcul immédiat
 Toute modification d'un champ de saisie SHALL recalculer immédiatement l'ensemble des résultats, sans
 bouton de validation.
+
+##### Requirement: Départ repris de l'arrivée précédente
+Quand le pilote valide le champ Vers de l'étape 1 ou 2 (perte de focus après modification, ou touche
+Entrée), le champ De de l'étape suivante SHALL prendre la même valeur, en écrasant son contenu. La
+recopie MUST NOT avoir lieu à chaque frappe. Une modification du champ De de l'étape 2 ou 3 MUST NOT
+modifier l'étape précédente.
+
+##### Requirement: Vol en boucle
+Quand le pilote valide le champ De de l'étape 1, le champ Vers de l'étape 3 SHALL prendre la même
+valeur, en écrasant son contenu : le vol revient à son terrain de départ. Une modification du champ
+Vers de l'étape 3 MUST NOT modifier l'étape 1.
 
 ### 2.2 Distance indicative
 

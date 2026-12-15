@@ -71,6 +71,22 @@ Organisation : `index.html` (page), `src/main.js` (calcul et interface),
 `src/airports.js` (chargement de la base), `src/geo.js` (distance directe),
 `src/map.js` (carte MapLibre), `public/` (manifest, icônes, redirection).
 
+## Spécifications
+
+Le comportement attendu est décrit avec [OpenSpec](https://github.com/Fission-AI/OpenSpec) :
+specs par domaine dans `openspec/specs/`, évolutions en cours dans `openspec/changes/`,
+idées à traiter dans `openspec/backlog.md`.
+
+```bash
+npm run specs:doc
+```
+
+Génère `docs/specs.md` : toutes les specs en un seul document de lecture, dans un
+ordre fixé, avec des sections numérotées et sans les scénarios. Ne pas le modifier
+à la main, le régénérer après l'archivage d'un change. L'ordre et les titres se
+règlent dans `scripts/specs-doc.js` (`SECTIONS`) ; une spec absente de cette liste
+est ajoutée à la fin sous son identifiant.
+
 ## Déploiement
 
 Le workflow `.github/workflows/deploy.yml` teste, construit et publie `dist/`
