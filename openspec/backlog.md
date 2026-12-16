@@ -14,14 +14,6 @@ constat, où il se trouve, la spec concernée et l'état. Une entrée traitée e
 - **Spec** : `indicateurs-pilote` (Verdict d'emport)
 - **État** : à décider
 
-## Vitesse sol sous 60 kt utilisée dans le calcul
-
-- **Constat** : une vitesse sol inférieure à 60 kt est signalée en erreur, mais le calcul continue
-  avec cette valeur.
-- **Où** : `src/main.js:56`, `src/main.js:151`
-- **Spec** : `trajet/saisie-etapes` (Contrôle de la vitesse sol)
-- **État** : à décider (exclure du calcul, ou garder un simple avertissement)
-
 ## Portée de la réinitialisation
 
 - **Constat** : la réinitialisation vide les vitesses sol alors qu'elles sont pré-remplies à
