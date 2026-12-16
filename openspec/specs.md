@@ -60,15 +60,16 @@ Toute modification d'un champ de saisie SHALL recalculer immédiatement l'ensemb
 bouton de validation.
 
 ##### Requirement: Départ repris de l'arrivée précédente
-Quand le pilote valide le champ Vers de l'étape 1 ou 2 (perte de focus après modification, ou touche
-Entrée), le champ De de l'étape suivante SHALL prendre la même valeur, en écrasant son contenu. La
-recopie MUST NOT avoir lieu à chaque frappe. Une modification du champ De de l'étape 2 ou 3 MUST NOT
+Quand le champ Vers de l'étape 1 ou 2 est validé, le champ De de l'étape suivante SHALL prendre la
+même valeur, en écrasant son contenu. Un champ est validé par le pilote au clavier (perte de focus
+après modification, ou touche Entrée) ou quand il est rempli par un clic sur la carte. La recopie
+MUST NOT avoir lieu à chaque frappe. Une modification du champ De de l'étape 2 ou 3 MUST NOT
 modifier l'étape précédente.
 
 ##### Requirement: Vol en boucle
-Quand le pilote valide le champ De de l'étape 1, le champ Vers de l'étape 3 SHALL prendre la même
-valeur, en écrasant son contenu : le vol revient à son terrain de départ. Une modification du champ
-Vers de l'étape 3 MUST NOT modifier l'étape 1.
+Quand le champ De de l'étape 1 est validé, au clavier ou par un clic sur la carte, le champ Vers de
+l'étape 3 SHALL prendre la même valeur, en écrasant son contenu : le vol revient à son terrain de
+départ. Une modification du champ Vers de l'étape 3 MUST NOT modifier l'étape 1.
 
 ### 2.2 Distance indicative
 
@@ -126,8 +127,10 @@ La carte SHALL afficher la branche de diversion, de l'arrivée de l'étape 3 ver
 diversion, avec un style distinct des étapes.
 
 ##### Requirement: Mise à jour pendant la saisie
-La carte SHALL se mettre à jour sans action supplémentaire dès qu'un code aérodrome change, et
-cadrer l'ensemble des aérodromes connus du trajet.
+La carte SHALL se mettre à jour sans action supplémentaire dès qu'un code aérodrome change. Quand la
+liste des aérodromes du trajet change par une saisie au clavier, la carte SHALL cadrer l'ensemble
+des aérodromes connus du trajet. Quand elle change par un clic sur la carte, la carte MUST NOT
+recadrer. Après une réinitialisation du vol, la carte SHALL revenir à la vue initiale.
 
 ##### Requirement: Attribution des sources
 La carte MUST afficher l'attribution « © OpenStreetMap » des données du fond de carte.
@@ -135,6 +138,41 @@ La carte MUST afficher l'attribution « © OpenStreetMap » des données du fond
 ##### Requirement: Calcul indépendant de la carte
 L'indisponibilité du fond de carte MUST NOT empêcher le calcul carburant ni le calcul des
 distances indicatives.
+
+##### Requirement: Vue initiale configurable
+À l'ouverture, la carte SHALL montrer la zone définie par le terrain du club et un rayon en km autour
+de lui, quelle que soit la taille de l'écran. Le terrain (code, latitude, longitude) et le rayon
+SHALL être réglables dans la configuration de l'application, sans changer d'autre code. Par défaut,
+le terrain est LFNG (Montpellier - Candillargues) et le rayon 50 km.
+
+##### Requirement: Terrain du club toujours affiché
+Le point et le code du terrain du club SHALL rester affichés à toutes les échelles, mis en évidence
+par rapport aux autres aérodromes. Ils MUST NOT être masqués quand des codes se chevauchent.
+
+##### Requirement: Affichage des aérodromes de la base
+Quand la base d'aérodromes est disponible, la carte SHALL afficher chaque aérodrome de la base avec
+son code. Les codes qui se chevauchent MUST être masqués, sauf celui du terrain du club. Les
+aérodromes du trajet SHALL rester visibles au-dessus des autres, avec leur style propre. Sur un
+ordinateur, le pointeur SHALL prendre la forme d'un doigt au survol d'un aérodrome.
+
+##### Requirement: Remplissage par clic
+Un clic sur un aérodrome absent des champs aérodrome SHALL inscrire son code dans le premier champ
+aérodrome dont le code n'est pas connu de la base, dans l'ordre De 1, Vers 1, De 2, Vers 2, De 3,
+Vers 3, puis terrain de dégagement. Le champ rempli SHALL être traité comme une saisie validée au
+clavier : recalcul, vérification du code et chaînage des étapes.
+
+##### Requirement: Retrait par clic
+Un clic sur un aérodrome déjà présent dans un ou plusieurs champs aérodrome SHALL remettre chacun de
+ces champs à « LF », y compris quand tous les champs sont remplis. Le retrait MUST NOT modifier les
+autres champs. Une étape ne peut donc pas aller d'un aérodrome à lui-même par des clics.
+
+##### Requirement: Formulaire plein
+Quand tous les champs aérodrome (De et Vers des trois étapes, terrain de dégagement) contiennent un
+code connu de la base, un clic sur un aérodrome absent de ces champs MUST NOT modifier aucun champ.
+
+##### Requirement: Tolérance au clic
+Un clic SHALL retenir l'aérodrome de la base le plus proche du point touché, dans une zone d'environ
+20 pixels autour de ce point. Un clic sans aérodrome dans cette zone MUST NOT modifier aucun champ.
 
 ## 3. Carburant
 
