@@ -1,9 +1,9 @@
-// Builds docs/specs.md: every main spec of openspec/specs in one read-only document,
+// Builds openspec/specs.md: every main spec of openspec/specs in one read-only document,
 // in the reading order below, with numbered sections and without scenarios.
-import { readdirSync, readFileSync, writeFileSync, mkdirSync, existsSync } from "node:fs";
+import { readdirSync, readFileSync, writeFileSync, existsSync } from "node:fs";
 
 const ROOT = "openspec/specs";
-const OUT = "docs/specs.md";
+const OUT = "openspec/specs.md";
 
 // Reading order and titles. A path is either a domain folder (heading only) or a spec.
 // Specs missing from this list are appended at the end under their id.
@@ -62,6 +62,5 @@ for (const [path, title] of sections) {
   out.push(specBody(path).replace(/^(#+) /gm, (_, h) => "#".repeat(Math.min(h.length + level - 1, 6)) + " "), "");
 }
 
-mkdirSync("docs", { recursive: true });
 writeFileSync(OUT, out.join("\n"));
 console.log(`${OUT} : ${specIds.length} specs`);

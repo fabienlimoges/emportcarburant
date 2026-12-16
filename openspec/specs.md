@@ -109,7 +109,7 @@ La réinitialisation du vol SHALL remettre tous les champs distance en pré-remp
 #### Purpose
 
 Représente le trajet prévu sur une carte pour contrôler visuellement la saisie et servir de support
-au briefing.
+au briefing, et permet de construire ce trajet en choisissant les aérodromes sur la carte.
 
 #### Requirements
 
