@@ -81,7 +81,7 @@ idées à traiter dans `openspec/backlog.md`.
 npm run specs:doc
 ```
 
-Génère `openspec/specs.md` : toutes les specs en un seul document de lecture, dans un
+Génère `openspec/docs/specs.md` : toutes les specs en un seul document de lecture, dans un
 ordre fixé, avec des sections numérotées et sans les scénarios. Ne pas le modifier
 à la main, le régénérer après l'archivage d'un change. L'ordre et les titres se
 règlent dans `scripts/specs-doc.js` (`SECTIONS`) ; une spec absente de cette liste
