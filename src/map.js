@@ -9,16 +9,43 @@ const STYLE_URL = "https://tiles.openfreemap.org/styles/liberty";
 const FONT = ["Noto Sans Bold"];
 const EMPTY = { type: "FeatureCollection", features: [] };
 
-/* Route map: points = [{code, lon, lat}], lines = [{label, kind: "leg"|"div", from:[lon,lat], to:[lon,lat]}] */
-export function createRouteMap(container) {
+// Half-side, in pixels, of the square searched around a click: keeps small points usable with a finger
+const CLICK_TOLERANCE_PX = 10;
+
+/* Route map: points = [{code, lon, lat}], lines = [{label, kind: "leg"|"div", from:[lon,lat], to:[lon,lat]}].
+   home = {code, lat, lon, bounds: [[west, south], [east, north]]}: club airfield, always shown, and
+   initial view. onAerodromeClick(code) fires on a click on an aerodrome of the base or on home. */
+export function createRouteMap(container, { home, onAerodromeClick }) {
   const map = new maplibregl.Map({
-    container, style: STYLE_URL, center: [2.4, 46.6], zoom: 4.6,
+    container, style: STYLE_URL, bounds: home.bounds,
     attributionControl: { compact: false, customAttribution: "© OpenStreetMap" },
   });
   map.addControl(new maplibregl.NavigationControl({ showCompass: false }));
-  let loaded = false, pending = null, lastFit = "";
+  let loaded = false, pending = null, pendingBase = null, lastFit = "";
 
   map.on("load", () => {
+    // Base aerodromes first, so the route layers added next are drawn (and labelled) above them
+    map.addSource("aerodromes", { type: "geojson", data: EMPTY });
+    // The club airfield has its own layer below, so it is left out of the base layers
+    const notHome = ["!=", ["get", "code"], home.code];
+    map.addLayer({ id: "base-ad", type: "circle", source: "aerodromes", filter: notHome,
+      paint: { "circle-radius": 4, "circle-color": "#6b7a89", "circle-stroke-color": "#ffffff",
+        "circle-stroke-width": 1 } });
+    // Overlapping codes are hidden by MapLibre (text-allow-overlap defaults to false)
+    map.addLayer({ id: "base-ad-labels", type: "symbol", source: "aerodromes", filter: notHome,
+      layout: { "text-field": ["get", "code"], "text-font": FONT, "text-size": 11,
+        "text-offset": [0, 0.9], "text-anchor": "top" },
+      paint: { "text-color": "#4a5866", "text-halo-color": "#ffffff", "text-halo-width": 1.5 } });
+    // Club airfield: highlighted and never hidden by label collisions; route layers still cover it
+    map.addSource("home", { type: "geojson", data: { type: "Feature", properties: { code: home.code },
+      geometry: { type: "Point", coordinates: [home.lon, home.lat] } } });
+    map.addLayer({ id: "home-ad", type: "circle", source: "home",
+      paint: { "circle-radius": 5.5, "circle-color": "#d4572a", "circle-stroke-color": "#ffffff",
+        "circle-stroke-width": 1.5 } });
+    map.addLayer({ id: "home-ad-labels", type: "symbol", source: "home",
+      layout: { "text-field": ["get", "code"], "text-font": FONT, "text-size": 13,
+        "text-offset": [0, 1.2], "text-anchor": "top", "text-allow-overlap": true },
+      paint: { "text-color": "#1a2733", "text-halo-color": "#ffffff", "text-halo-width": 2 } });
     map.addSource("route-lines", { type: "geojson", data: EMPTY });
     map.addSource("route-points", { type: "geojson", data: EMPTY });
     map.addSource("leg-midpoints", { type: "geojson", data: EMPTY });
@@ -38,10 +65,39 @@ export function createRouteMap(container) {
         "text-offset": [0, 1.2], "text-anchor": "top", "text-allow-overlap": true },
       paint: { "text-color": "#1a2733", "text-halo-color": "#ffffff", "text-halo-width": 2 } });
     loaded = true;
+    if (pendingBase) setAerodromes(pendingBase);
     if (pending) update(pending);
   });
 
-  function update(route) {
+  const AD_LAYERS = ["base-ad", "home-ad"];
+
+  // The nearest aerodrome within the tolerance square, measured on screen
+  map.on("click", e => {
+    if (!loaded) return;
+    const { x, y } = e.point, t = CLICK_TOLERANCE_PX;
+    const dist2 = f => { const p = map.project(f.geometry.coordinates); return (p.x - x) ** 2 + (p.y - y) ** 2; };
+    const nearest = map.queryRenderedFeatures([[x - t, y - t], [x + t, y + t]], { layers: AD_LAYERS })
+      .reduce((best, f) => !best || dist2(f) < dist2(best) ? f : best, null);
+    if (nearest) onAerodromeClick(nearest.properties.code);
+  });
+
+  // Pointing finger over an aerodrome; empty string restores MapLibre's own (grab hand) cursor
+  map.on("mousemove", e => {
+    if (!loaded) return;
+    map.getCanvas().style.cursor = map.queryRenderedFeatures(e.point, { layers: AD_LAYERS }).length
+      ? "pointer" : "";
+  });
+
+  /* aerodromes = { "LFXX": [lat, lon, name] } */
+  function setAerodromes(aerodromes) {
+    if (!loaded) { pendingBase = aerodromes; return; }
+    map.getSource("aerodromes").setData({ type: "FeatureCollection",
+      features: Object.entries(aerodromes).map(([code, [lat, lon]]) => ({
+        type: "Feature", properties: { code }, geometry: { type: "Point", coordinates: [lon, lat] } })) });
+  }
+
+  /* fit = false keeps the current view (route built by clicking on the map) */
+  function update(route, { fit = true } = {}) {
     if (!loaded) { pending = route; return; }
     map.getSource("route-lines").setData({ type: "FeatureCollection", features: route.lines.map(l => ({
       type: "Feature", properties: { kind: l.kind, label: l.label },
@@ -53,12 +109,14 @@ export function createRouteMap(container) {
       type: "Feature", properties: { code: p.code }, geometry: { type: "Point", coordinates: [p.lon, p.lat] } })) });
     // Reframe only when the set of aerodromes changes, so manual pan/zoom is kept otherwise
     const key = route.points.map(p => p.code).sort().join();
-    if (key === lastFit || !route.points.length) { lastFit = key; return; }
+    if (!fit || key === lastFit || !route.points.length) { lastFit = key; return; }
     lastFit = key;
     const bounds = new maplibregl.LngLatBounds();
     route.points.forEach(p => bounds.extend([p.lon, p.lat]));
     map.fitBounds(bounds, { padding: 50, maxZoom: 10, duration: 600 });
   }
 
-  return { update };
+  function goHome() { map.fitBounds(home.bounds, { duration: 600 }); }
+
+  return { update, setAerodromes, home: goHome };
 }

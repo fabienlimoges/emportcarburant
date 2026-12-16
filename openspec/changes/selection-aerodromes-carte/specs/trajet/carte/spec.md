@@ -3,28 +3,41 @@
 ## ADDED Requirements
 
 ### Requirement: Vue initiale configurable
-À l'ouverture, la carte SHALL montrer la zone définie par un point de centrage et un rayon en km,
-quelle que soit la taille de l'écran. Ce point et ce rayon SHALL être réglables dans la configuration
-de l'application, sans changer d'autre code. Par défaut, le centre est Montpellier et le rayon
-100 km.
+À l'ouverture, la carte SHALL montrer la zone définie par le terrain du club et un rayon en km autour
+de lui, quelle que soit la taille de l'écran. Le terrain (code, latitude, longitude) et le rayon
+SHALL être réglables dans la configuration de l'application, sans changer d'autre code. Par défaut,
+le terrain est LFNG (Montpellier - Candillargues) et le rayon 50 km.
 
 #### Scenario: Ouverture avec la configuration par défaut
 - **WHEN** l'utilisateur ouvre l'application avec la configuration par défaut
-- **THEN** la carte est centrée sur Montpellier et montre au moins 100 km autour, sur téléphone
-  comme sur ordinateur
+- **THEN** la carte est centrée sur LFNG et montre au moins 50 km autour, sur téléphone comme sur
+  ordinateur
 
 #### Scenario: Configuration modifiée
-- **WHEN** le centre est réglé sur Toulouse et le rayon sur 50 km
-- **THEN** à l'ouverture, la carte est centrée sur Toulouse et montre au moins 50 km autour
+- **WHEN** le terrain est réglé sur LFBO (Toulouse) et le rayon sur 30 km
+- **THEN** à l'ouverture, la carte est centrée sur LFBO et montre au moins 30 km autour
+
+### Requirement: Terrain du club toujours affiché
+Le point et le code du terrain du club SHALL rester affichés à toutes les échelles, mis en évidence
+par rapport aux autres aérodromes. Ils MUST NOT être masqués quand des codes se chevauchent.
+
+#### Scenario: Carte dézoomée
+- **WHEN** l'utilisateur dézoome jusqu'à voir toute la France
+- **THEN** le point et le code de LFNG restent affichés, alors que des codes voisins sont masqués
 
 ### Requirement: Affichage des aérodromes de la base
 Quand la base d'aérodromes est disponible, la carte SHALL afficher chaque aérodrome de la base avec
-son code. Les codes qui se chevauchent MUST être masqués. Les aérodromes du trajet SHALL rester
-visibles au-dessus des autres, avec leur style propre.
+son code. Les codes qui se chevauchent MUST être masqués, sauf celui du terrain du club. Les
+aérodromes du trajet SHALL rester visibles au-dessus des autres, avec leur style propre. Sur un
+ordinateur, le pointeur SHALL prendre la forme d'un doigt au survol d'un aérodrome.
 
 #### Scenario: Base chargée
 - **WHEN** la base d'aérodromes est chargée
 - **THEN** la carte affiche les aérodromes de la base, y compris ceux qui ne sont pas dans le trajet
+
+#### Scenario: Survol d'un aérodrome
+- **WHEN** l'utilisateur passe la souris sur un aérodrome
+- **THEN** le pointeur prend la forme d'un doigt, et reprend sa forme habituelle hors des aérodromes
 
 #### Scenario: Base indisponible
 - **WHEN** la base d'aérodromes est indisponible
@@ -32,10 +45,10 @@ visibles au-dessus des autres, avec leur style propre.
   champ
 
 ### Requirement: Remplissage par clic
-Un clic sur un aérodrome SHALL inscrire son code dans le premier champ aérodrome dont le code n'est
-pas connu de la base, dans l'ordre De 1, Vers 1, De 2, Vers 2, De 3, Vers 3, puis terrain de
-dégagement. Le champ rempli SHALL être traité comme une saisie validée au clavier : recalcul,
-vérification du code et chaînage des étapes.
+Un clic sur un aérodrome absent des champs aérodrome SHALL inscrire son code dans le premier champ
+aérodrome dont le code n'est pas connu de la base, dans l'ordre De 1, Vers 1, De 2, Vers 2, De 3,
+Vers 3, puis terrain de dégagement. Le champ rempli SHALL être traité comme une saisie validée au
+clavier : recalcul, vérification du code et chaînage des étapes.
 
 #### Scenario: Formulaire à l'ouverture
 - **WHEN** les champs aérodrome contiennent « LF » et l'utilisateur clique sur LFMT
@@ -53,13 +66,31 @@ vérification du code et chaînage des étapes.
   la base, et l'utilisateur clique sur LFNG
 - **THEN** le champ Vers de l'étape 1 contient LFNG
 
+### Requirement: Retrait par clic
+Un clic sur un aérodrome déjà présent dans un ou plusieurs champs aérodrome SHALL remettre chacun de
+ces champs à « LF », y compris quand tous les champs sont remplis. Le retrait MUST NOT modifier les
+autres champs. Une étape ne peut donc pas aller d'un aérodrome à lui-même par des clics.
+
+#### Scenario: Reclic sur l'arrivée qui vient d'être ajoutée
+- **WHEN** l'étape 1 part de LFMT et l'utilisateur clique deux fois de suite sur LFNG
+- **THEN** le premier clic remplit Vers 1 et De 2 avec LFNG, le second les remet à « LF »
+
+#### Scenario: Reclic sur le terrain de départ
+- **WHEN** De 1 et Vers 3 contiennent LFMT et l'utilisateur clique sur LFMT
+- **THEN** De 1 et Vers 3 contiennent « LF », et le clic suivant sur un aérodrome remplit De 1
+
+#### Scenario: Remplacement d'une escale dans un formulaire plein
+- **WHEN** tous les champs sont remplis, l'étape 1 va de LFMT à LFNG, et l'utilisateur clique sur
+  LFNG puis sur LFMU
+- **THEN** l'étape 1 va de LFMT à LFMU et l'étape 2 part de LFMU
+
 ### Requirement: Formulaire plein
 Quand tous les champs aérodrome (De et Vers des trois étapes, terrain de dégagement) contiennent un
-code connu de la base, un clic sur un aérodrome MUST NOT modifier aucun champ.
+code connu de la base, un clic sur un aérodrome absent de ces champs MUST NOT modifier aucun champ.
 
 #### Scenario: Clic sur un formulaire plein
 - **WHEN** tous les champs aérodrome contiennent un code connu et l'utilisateur clique sur un
-  aérodrome
+  aérodrome qui n'est dans aucun d'eux
 - **THEN** aucun champ n'est modifié et les résultats sont inchangés
 
 ### Requirement: Tolérance au clic

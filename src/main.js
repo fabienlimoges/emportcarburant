@@ -1,5 +1,5 @@
 import { loadAerodromes } from "./airports.js";
-import { directDistanceNm } from "./geo.js";
+import { boundsAround, directDistanceNm } from "./geo.js";
 import { createRouteMap } from "./map.js";
 
 const $ = id => document.getElementById(id);
@@ -16,9 +16,47 @@ function checkIcao(input){
   input.title = bad ? "Aérodrome inconnu" : knownAd(input.value)?.[2] || "";
 }
 
+/* =====================================================================
+   ⚙️  CLUB HOME AIRFIELD — EDIT HERE
+   Always shown on the map; the map opens (and resets) centered on it.
+   code, latitude and longitude (decimal degrees), visible radius (km).
+   ===================================================================== */
+const HOME = {code:"LFNG", lat:43.610298, lon:4.07028, radiusKm:50};   // Montpellier - Candillargues
+/* ===================================================================== */
+
 /* Route map; the fuel calculation must keep working if it cannot be created (no WebGL...) */
 let routeMap = null;
-try { routeMap = createRouteMap($("map")); } catch (e) { console.warn("Map unavailable:", e); }
+try {
+  routeMap = createRouteMap($("map"), {
+    home: {...HOME, bounds: boundsAround(HOME.lat, HOME.lon, HOME.radiusKm)}, onAerodromeClick });
+} catch (e) { console.warn("Map unavailable:", e); }
+
+/* True while a map click is being applied: the map then keeps its current view */
+let fromMap = false;
+
+/* A map click on an aerodrome already entered clears every field holding it (back to "LF").
+   Otherwise it fills the first aerodrome field without a known code (page order: De 1, Vers 1, ...,
+   Vers 3, diversion), then fires the events a keyboard entry would, so chaining and checks apply. */
+function onAerodromeClick(code){
+  // Without the base, the club airfield is the only clickable point: map entry stays off
+  if (!aerodromes) return;
+  const fields = [...document.querySelectorAll(".leg-de,.leg-to,#divTo")];
+  const holding = fields.filter(i => i.value === code);
+  const input = holding.length ? null : fields.find(i => !knownAd(i.value));
+  if (!holding.length && !input) return;
+  fromMap = true;
+  try {
+    if (holding.length) {
+      // Nothing to chain: every field holding the code is cleared at once
+      holding.forEach(i => i.value = "LF");
+      compute();
+    } else {
+      input.value = code;
+      input.dispatchEvent(new Event("input", {bubbles:true}));
+      input.dispatchEvent(new Event("change", {bubbles:true}));
+    }
+  } finally { fromMap = false; }
+}
 
 /* Sends the known aerodromes, the legs and the diversion to the map */
 function updateMap(){
@@ -33,7 +71,7 @@ function updateMap(){
   document.querySelectorAll(".leg").forEach(card => add(card.querySelector(".leg-de").value,
     card.querySelector(".leg-to").value, "leg", String(+card.dataset.leg + 1)));
   add(document.querySelector('.leg[data-leg="2"] .leg-to').value, $("divTo").value, "div", "");
-  routeMap.update({points:[...points.values()], lines});
+  routeMap.update({points:[...points.values()], lines}, {fit: !fromMap});
 }
 
 /* Distance field: "auto" follows the direct distance, "manual" (pilot typed) is never overwritten */
@@ -278,6 +316,7 @@ $("resetBtn").addEventListener("click", async () => {
   $("divTo").value = "LF"; $("divDist").value = ""; $("divGs").value = "";
   document.querySelectorAll(".leg-dist,#divDist").forEach(i => delete i.dataset.mode);
   compute();
+  routeMap?.home();
 });
 
 $("plane").innerHTML = fleet.map(p => `<option>${p.immat}</option>`).join("");
@@ -286,6 +325,7 @@ compute();
 $("adStatus").textContent = "Chargement de la base d'aérodromes…";
 loadAerodromes().then(ads => {
   aerodromes = ads;
+  if (ads) routeMap?.setAerodromes(ads);
   $("adStatus").textContent = ads ? "" : "Base d'aérodromes indisponible : distances indicatives " +
     "et vérification des codes désactivées, saisir les distances à la main.";
   compute();

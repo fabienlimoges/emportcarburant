@@ -64,18 +64,40 @@ que si elle change la liste des aérodromes.
 
 **D6. Vue initiale configurable par un centre et un rayon.**
 Un bloc « À MODIFIER ICI », à côté de la flotte, définit le centre (latitude, longitude) et le rayon
-en km. Par défaut, c'est Montpellier (≈ 43,61 N, 3,88 E) et 100 km. La carte calcule le cadre
+en km. Par défaut, c'est LFNG, Montpellier - Candillargues (43,610298 N, 4,07028 E d'après la base),
+et 50 km. Les coordonnées sont dans la configuration et non lues dans la base, car la carte s'ouvre
+avant la fin du chargement de la base. La carte calcule le cadre
 centre ± rayon (1° de latitude ≈ 111 km, longitude corrigée par cos(latitude)) et l'ajuste à la
 taille du conteneur avec `fitBounds`. Le même rayon montre donc la même zone sur téléphone et sur
 ordinateur. `createRouteMap` expose `home()`, que la réinitialisation appelle. Alternative écartée :
 un niveau de zoom fixe, qui dépend de la taille de l'écran.
+
+**D7. Retrait : un clic sur un code déjà saisi remet à « LF » tous les champs qui le contiennent.**
+Le retrait ne fait que relancer le calcul, sans événement `change` : il n'y a rien à chaîner,
+puisque tous les champs portant ce code sont déjà vidés. Le remplacement d'une escale se fait en deux
+clics (retrait, puis ajout), sans logique dédiée : le remplissage du premier champ inconnu et le
+chaînage s'en chargent. Alternative écartée : ignorer un clic sur l'aérodrome qui vient d'être
+ajouté. Ça évite l'étape d'un point vers lui-même, mais ne permet pas de corriger à la carte.
+
+**D8. Terrain du club : une couche dédiée, toujours affichée.**
+Le terrain du club est retiré de la couche des aérodromes de la base (filtre sur son code) et
+dessiné par une couche à part, avec un style mis en évidence et `text-allow-overlap`, pour ne jamais
+être masqué. Quand il fait partie du trajet, les couches du trajet le recouvrent. Sans base d'aérodromes, il
+reste affiché mais un clic dessus ne fait rien, comme pour le reste de la carte.
+
+**D9. Pointeur en doigt au survol.**
+Le curseur de la carte passe à `pointer` à l'entrée sur une couche d'aérodromes et revient à la
+valeur par défaut de MapLibre (main ouverte) à la sortie.
 
 ## Risks / Trade-offs
 
 - [Le clic remplit un champ hors de la vue du pilote, par exemple sur mobile où le formulaire est
   sous la carte] → le point apparaît sur la carte et l'intitulé de l'étape change. On ne fait pas
   défiler le formulaire.
-- [Mauvais terrain retenu dans une zone dense] → correction au clavier, accepté dans la proposition.
+- [Mauvais terrain retenu dans une zone dense] → un reclic sur ce terrain le retire.
+- [Un trajet qui repasse par le même terrain, hors vol en boucle, ne se construit pas à la carte]
+  → un reclic retire le terrain au lieu de l'ajouter une deuxième fois ; ce cas se saisit au
+  clavier.
 - [Le clic écrase De N+1 déjà saisi, à cause du chaînage] → même comportement qu'au clavier. Ça
   n'arrive que si les champs ont été remplis dans le désordre.
 - [La base se charge après l'ouverture] → la couche est alimentée à la fin du chargement. Avant, la

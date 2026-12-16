@@ -110,6 +110,29 @@ Pour chaque avion : immatriculation, consommation horaire (L/h), carburant
 inutilisable (L) et capacité totale des réservoirs (L) — valeurs à reprendre
 du manuel de vol. Pousser sur `main` publie la nouvelle flotte.
 
+## Configurer la vue de la carte
+
+La carte s'ouvre centrée sur le terrain du club, et y revient après « Réinitialiser le vol ». Ce
+terrain est toujours affiché, mis en évidence. Il est codé en dur dans `src/main.js`, dans le bloc
+`⚙️ CLUB HOME AIRFIELD` :
+
+```javascript
+const HOME = {code:"LFNG", lat:43.610298, lon:4.07028, radiusKm:50};
+```
+
+`code` OACI du terrain, `lat` et `lon` en degrés décimaux, `radiusKm` en kilomètres : la carte
+montre au moins ce rayon autour du terrain sur son côté le plus court, donc davantage sur un écran
+large.
+
+## Construire le trajet sur la carte
+
+La carte affiche les aérodromes de la base. Un clic sur l'un d'eux remplit le premier champ
+aérodrome encore vide ou inconnu (De 1, Vers 1, De 2, Vers 2, De 3, Vers 3, puis dégagement), avec
+le même chaînage qu'au clavier : un tour de trois étapes se fait en trois clics, plus un pour le
+dégagement. Un clic sur un aérodrome déjà saisi le retire (ses champs repassent à « LF ») : le clic
+suivant le remplace. Quand tous les champs sont remplis, un clic sur un autre aérodrome n'a pas
+d'effet.
+
 ## Version tableur
 
 `emport_carburant_ppl.xlsx` — version tableur (Numbers / Google Sheets),
