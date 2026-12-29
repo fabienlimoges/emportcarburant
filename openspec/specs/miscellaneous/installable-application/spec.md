@@ -1,4 +1,4 @@
-# divers/application-installable Specification
+# miscellaneous/installable-application Specification
 
 ## Purpose
 

@@ -1,4 +1,4 @@
-# trajet/carte Specification
+# route/map Specification
 
 ## Purpose
 

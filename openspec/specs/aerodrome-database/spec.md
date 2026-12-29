@@ -1,4 +1,4 @@
-# referentiel-aerodromes Specification
+# aerodrome-database Specification
 
 ## Purpose
 

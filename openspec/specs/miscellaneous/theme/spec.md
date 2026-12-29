@@ -1,4 +1,4 @@
-# divers/theme Specification
+# miscellaneous/theme Specification
 
 ## Purpose
 

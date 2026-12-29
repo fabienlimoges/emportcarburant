@@ -1,4 +1,4 @@
-# trajet/distance-indicative Specification
+# route/indicative-distance Specification
 
 ## Purpose
 

@@ -1,4 +1,4 @@
-# trajet/saisie-etapes Specification
+# route/leg-input Specification
 
 ## Purpose
 

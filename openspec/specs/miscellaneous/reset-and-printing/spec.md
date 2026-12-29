@@ -1,4 +1,4 @@
-# divers/edition-vol Specification
+# miscellaneous/reset-and-printing Specification
 
 ## Purpose
 

@@ -1,4 +1,4 @@
-# carburant/consommation-etape Specification
+# fuel/leg-consumption Specification
 
 ## Purpose
 

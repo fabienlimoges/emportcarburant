@@ -11,7 +11,7 @@ constat, où il se trouve, la spec concernée et l'état. Une entrée traitée e
   50 L requis) », alors que 49,6 L est inférieur aux 50 L affichés comme requis. Sans effet avec une
   quantité entière.
 - **Où** : `src/main.js:235`
-- **Spec** : `indicateurs-pilote` (PILOT-005 Fuel verdict)
+- **Spec** : `pilot-indicators` (PILOT-005 Fuel verdict)
 - **État** : à décider
 
 ## Portée de la réinitialisation
@@ -20,7 +20,7 @@ constat, où il se trouve, la spec concernée et l'état. Une entrée traitée e
   l'ouverture (95, 100, 90 kt), et ne remet pas à leur valeur par défaut la marge CDB, le choix
   jour/nuit ni la quantité à bord.
 - **Où** : `src/main.js:272-281`
-- **Spec** : `divers/edition-vol` (FLIGHT-002 Effect of the reset)
+- **Spec** : `miscellaneous/reset-and-printing` (FLIGHT-002 Effect of the reset)
 - **État** : à décider
 
 ## Impression sans la carte ni les étapes
@@ -28,21 +28,21 @@ constat, où il se trouve, la spec concernée et l'état. Une entrée traitée e
 - **Constat** : l'impression ne garde que le bilan et les indicateurs pilote ; la carte et le
   détail des étapes, utiles au briefing, n'y figurent pas.
 - **Où** : `src/style.css:113`
-- **Spec** : `divers/edition-vol` (FLIGHT-003 Summary printed)
+- **Spec** : `miscellaneous/reset-and-printing` (FLIGHT-003 Summary printed)
 - **État** : idée d'évolution
 
 ## Distance saisie plus courte que la distance directe
 
 - **Constat** : aucun contrôle quand le pilote saisit une distance inférieure à la distance
   directe entre les deux aérodromes.
-- **Spec** : `trajet/distance-indicative`
+- **Spec** : `route/indicative-distance`
 - **Origine** : change `carte-trajet-spa` (design, Open Questions)
 - **État** : à spécifier
 
 ## Couche aéronautique sur la carte
 
 - **Constat** : la carte n'affiche qu'un fond OpenStreetMap, sans espaces ni zones aéronautiques.
-- **Spec** : `trajet/carte`
+- **Spec** : `route/map`
 - **Pistes** : OpenAIP (clé API, relais à prévoir) ou SCAN OACI de l'IGN
 - **Origine** : change `carte-trajet-spa` (design, Open Questions)
 - **État** : idée d'évolution

@@ -1,4 +1,4 @@
-# indicateurs-pilote Specification
+# pilot-indicators Specification
 
 ## Purpose
 
