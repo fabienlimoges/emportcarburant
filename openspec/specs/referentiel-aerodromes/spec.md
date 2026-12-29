@@ -2,74 +2,80 @@
 
 ## Purpose
 
-Fournit les coordonnées et le nom des aérodromes français ayant un code OACI, pour placer les étapes
-sur la carte et calculer les distances indicatives.
+Provides the coordinates and the name of the French aerodromes that have an ICAO code, to place the legs on
+the map and calculate the indicative distances.
 
 ## Requirements
 
-### Requirement: Base des aérodromes français avec code OACI
-Le système SHALL disposer d'une base contenant, pour chaque aérodrome français ayant un code OACI,
-son code, sa latitude, sa longitude et son nom. Les aérodromes sans code OACI MUST en être exclus.
+### Requirement: AERO-001 Database of French aerodromes with an ICAO code
+The system SHALL have a database containing, for each French aerodrome with an ICAO code, its code, latitude,
+longitude and name.
+The system SHALL exclude from the database the aerodromes without an ICAO code.
 
-#### Scenario: Aérodrome OACI présent
-- **WHEN** l'utilisateur saisit le code d'un aérodrome français ayant un code OACI (par exemple LFPG)
-- **THEN** le système retrouve ses coordonnées et son nom
+#### Scenario: ICAO aerodrome present
+- **WHEN** the pilot enters the code of a French aerodrome with an ICAO code (for example LFPG)
+- **THEN** the system finds its coordinates and its name
 
-#### Scenario: Terrain sans code OACI absent
-- **WHEN** un terrain français n'a pas de code OACI dans la source
-- **THEN** il ne figure pas dans la base
+#### Scenario: Airfield without an ICAO code absent
+- **WHEN** a French airfield has no ICAO code in the source
+- **THEN** it is not in the database
 
-### Requirement: Chargement à l'ouverture avec cache d'un jour
-Le système SHALL charger la base depuis la source à l'ouverture de l'application, sauf si une copie
-locale de moins de 24 heures existe. Dans ce cas, il MUST l'utiliser sans appel réseau.
+### Requirement: AERO-002 Loading at opening with a one-day cache
+When the application opens, if there is no local copy less than 24 hours old, then the system SHALL load the
+database from the source.
+When the application opens, if there is a local copy less than 24 hours old, then the system SHALL use it
+without any network call.
 
-#### Scenario: Première ouverture
-- **WHEN** l'utilisateur ouvre l'application sans copie locale de la base
-- **THEN** la base est téléchargée, puis gardée en copie locale
+#### Scenario: First opening
+- **GIVEN** there is no local copy of the database
+- **WHEN** the pilot opens the application
+- **THEN** the database is downloaded, then kept as a local copy
 
-#### Scenario: Réouverture dans la journée
-- **WHEN** l'utilisateur rouvre l'application moins de 24 heures après le dernier chargement
-- **THEN** la base est lue depuis la copie locale, sans téléchargement
+#### Scenario: Reopening within the day
+- **WHEN** the pilot reopens the application less than 24 hours after the last loading
+- **THEN** the database is read from the local copy, without any download
 
-#### Scenario: Copie locale expirée
-- **WHEN** l'utilisateur ouvre l'application plus de 24 heures après le dernier chargement
-- **THEN** la base est téléchargée de nouveau et la copie locale est remplacée
+#### Scenario: Local copy expired
+- **WHEN** the pilot opens the application more than 24 hours after the last loading
+- **THEN** the database is downloaded again and the local copy is replaced
 
-### Requirement: Repli en cas d'échec du chargement
-Si le téléchargement échoue, le système SHALL utiliser la copie locale existante, quel que soit son
-âge.
+### Requirement: AERO-003 Fallback when loading fails
+If the download fails, then the system SHALL use the existing local copy, whatever its age.
 
-#### Scenario: Source injoignable avec copie ancienne
-- **WHEN** le téléchargement échoue et qu'une copie locale de plus de 24 heures existe
-- **THEN** le système utilise cette copie locale
+#### Scenario: Source unreachable with an old copy
+- **GIVEN** there is a local copy more than 24 hours old
+- **WHEN** the download fails
+- **THEN** the system uses this local copy
 
-### Requirement: Base indisponible
-Sans base ni copie locale, le système SHALL afficher que la base d'aérodromes est indisponible, et
-MUST NOT signaler de code inconnu. Le calcul carburant et la saisie manuelle des distances restent
-possibles.
+### Requirement: AERO-004 Database unavailable
+If there is neither a database nor a local copy, then the system SHALL display that the aerodrome database is
+unavailable, and SHALL NOT report any unknown code. The fuel calculation and the manual input of distances
+remain possible.
 
-#### Scenario: Première ouverture sans réseau vers la source
-- **WHEN** le téléchargement échoue et qu'aucune copie locale n'existe
-- **THEN** un message indique que la base d'aérodromes est indisponible
-- **AND** aucun champ aérodrome n'est signalé inconnu et le bilan carburant reste calculé
+#### Scenario: First opening without network access to the source
+- **GIVEN** there is no local copy of the database
+- **WHEN** the download fails
+- **THEN** a message states that the aerodrome database is unavailable
+- **AND** no aerodrome field is reported as unknown and the fuel summary is still calculated
 
-### Requirement: Signalement d'un code inconnu
-Lorsque la base est disponible, un champ aérodrome (De, Vers, Diversion) contenant 4 caractères
-absents de la base SHALL être signalé en erreur, avec le message « Aérodrome inconnu ». Un code de
-moins de 4 caractères MUST NOT être signalé.
+### Requirement: AERO-005 Unknown code reported
+While the database is available, if an aerodrome field (De, Vers, Diversion) contains 4 characters that are
+not in the database, then the system SHALL mark it as an error, with the message "Aérodrome inconnu".
+If a code is less than 4 characters long, then the system SHALL NOT mark it as an error.
 
-#### Scenario: Code complet inconnu
-- **WHEN** l'utilisateur saisit LFZZ, absent de la base
-- **THEN** le champ est signalé en erreur avec le message « Aérodrome inconnu »
+#### Scenario: Complete unknown code
+- **WHEN** the pilot enters LFZZ, which is not in the database
+- **THEN** the field is marked as an error with the message "Aérodrome inconnu"
 
-#### Scenario: Code en cours de frappe
-- **WHEN** le champ contient LFP
-- **THEN** le champ n'est pas signalé en erreur
+#### Scenario: Code being typed
+- **WHEN** the field contains LFP
+- **THEN** the field is not marked as an error
 
-#### Scenario: Correction du code
-- **WHEN** l'utilisateur remplace un code inconnu par un code connu
-- **THEN** le signalement d'erreur disparaît
+#### Scenario: Code corrected
+- **WHEN** the pilot replaces an unknown code with a known code
+- **THEN** the error mark disappears
 
-#### Scenario: Base chargée après la saisie
-- **WHEN** l'utilisateur a saisi des codes avant la fin du chargement de la base
-- **THEN** les codes sont vérifiés dès que la base est disponible
+#### Scenario: Database loaded after input
+- **GIVEN** the pilot has entered codes before the database has finished loading
+- **WHEN** the database becomes available
+- **THEN** the codes are checked immediately

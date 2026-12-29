@@ -11,7 +11,7 @@ constat, où il se trouve, la spec concernée et l'état. Une entrée traitée e
   50 L requis) », alors que 49,6 L est inférieur aux 50 L affichés comme requis. Sans effet avec une
   quantité entière.
 - **Où** : `src/main.js:235`
-- **Spec** : `indicateurs-pilote` (Verdict d'emport)
+- **Spec** : `indicateurs-pilote` (PILOT-005 Fuel verdict)
 - **État** : à décider
 
 ## Portée de la réinitialisation
@@ -20,7 +20,7 @@ constat, où il se trouve, la spec concernée et l'état. Une entrée traitée e
   l'ouverture (95, 100, 90 kt), et ne remet pas à leur valeur par défaut la marge CDB, le choix
   jour/nuit ni la quantité à bord.
 - **Où** : `src/main.js:272-281`
-- **Spec** : `divers/edition-vol` (Effet de la réinitialisation)
+- **Spec** : `divers/edition-vol` (FLIGHT-002 Effect of the reset)
 - **État** : à décider
 
 ## Impression sans la carte ni les étapes
@@ -28,7 +28,7 @@ constat, où il se trouve, la spec concernée et l'état. Une entrée traitée e
 - **Constat** : l'impression ne garde que le bilan et les indicateurs pilote ; la carte et le
   détail des étapes, utiles au briefing, n'y figurent pas.
 - **Où** : `src/style.css:113`
-- **Spec** : `divers/edition-vol` (Impression du bilan)
+- **Spec** : `divers/edition-vol` (FLIGHT-003 Summary printed)
 - **État** : idée d'évolution
 
 ## Distance saisie plus courte que la distance directe

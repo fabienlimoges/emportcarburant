@@ -2,178 +2,186 @@
 
 ## Purpose
 
-Représente le trajet prévu sur une carte pour contrôler visuellement la saisie et servir de support
-au briefing, et permet de construire ce trajet en choisissant les aérodromes sur la carte.
+Shows the planned route on a map, to check the input visually and to support the briefing, and lets the
+pilot build this route by choosing the aerodromes on the map.
 
 ## Requirements
 
-### Requirement: Fond de carte
-La carte SHALL afficher un fond de carte routier et topographique couvrant la France, sans couche
-aéronautique.
+### Requirement: MAP-001 Base map
+The system SHALL display a road and topographic base map covering France, without any aeronautical layer.
 
-#### Scenario: Ouverture de l'application
-- **WHEN** l'utilisateur ouvre l'application avec un accès réseau
-- **THEN** la carte affiche le fond de carte sur la France
+#### Scenario: Application opened
+- **WHEN** the pilot opens the application with network access
+- **THEN** the map displays the base map over France
 
-### Requirement: Tracé des étapes
-La carte SHALL afficher un point pour chaque aérodrome connu saisi et un segment pour chaque étape
-dont les deux aérodromes sont connus, avec le numéro de l'étape.
+### Requirement: MAP-002 Legs drawn
+The system SHALL display on the map a point for each known aerodrome entered, and a segment with the leg
+number for each leg whose two aerodromes are known.
 
-#### Scenario: Trajet complet
-- **WHEN** les trois étapes ont des aérodromes de départ et d'arrivée connus
-- **THEN** la carte affiche les aérodromes et trois segments numérotés 1, 2 et 3
+#### Scenario: Complete route
+- **WHEN** the three legs have known departure and arrival aerodromes
+- **THEN** the map displays the aerodromes and three segments numbered 1, 2 and 3
 
-#### Scenario: Étape incomplète
-- **WHEN** l'aérodrome d'arrivée de l'étape 2 est inconnu ou incomplet
-- **THEN** le segment de l'étape 2 n'est pas tracé et les autres étapes restent affichées
+#### Scenario: Incomplete leg
+- **WHEN** the arrival aerodrome of leg 2 is unknown or incomplete
+- **THEN** the segment of leg 2 is not drawn and the other legs remain displayed
 
-### Requirement: Tracé de la diversion
-La carte SHALL afficher la branche de diversion, de l'arrivée de l'étape 3 vers l'aérodrome de
-diversion, avec un style distinct des étapes.
+### Requirement: MAP-003 Diversion drawn
+While the arrival of leg 3 and the alternate aerodrome are known, the system SHALL display the diversion
+segment between them, in a style distinct from the legs.
 
-#### Scenario: Diversion saisie
-- **WHEN** l'arrivée de l'étape 3 et l'aérodrome de diversion sont connus
-- **THEN** la carte affiche un segment de diversion visuellement distinct des étapes
+#### Scenario: Diversion entered
+- **WHEN** the arrival of leg 3 and the alternate aerodrome are known
+- **THEN** the map displays a diversion segment visually distinct from the legs
 
-### Requirement: Mise à jour pendant la saisie
-La carte SHALL se mettre à jour sans action supplémentaire dès qu'un code aérodrome change. Quand la
-liste des aérodromes du trajet change par une saisie au clavier, la carte SHALL cadrer l'ensemble
-des aérodromes connus du trajet. Quand elle change par un clic sur la carte, la carte MUST NOT
-recadrer. Après une réinitialisation du vol, la carte SHALL revenir à la vue initiale.
+### Requirement: MAP-004 Map updated during input
+When an aerodrome code changes, the system SHALL update the map without any further action.
+When the list of route aerodromes changes through keyboard input, the system SHALL fit the map view to all
+the known aerodromes of the route.
+When the list of route aerodromes changes through a click on the map, the system SHALL NOT change the map
+view.
+When the flight is reset, the system SHALL return the map to its initial view.
 
-#### Scenario: Changement de destination
-- **WHEN** l'utilisateur modifie au clavier l'aérodrome d'arrivée d'une étape
-- **THEN** la carte déplace le point et le segment, et recadre pour montrer tout le trajet
+#### Scenario: Destination changed
+- **WHEN** the pilot changes the arrival aerodrome of a leg with the keyboard
+- **THEN** the map moves the point and the segment, and fits its view to the whole route
 
-#### Scenario: Aérodrome ajouté par un clic
-- **WHEN** l'utilisateur a déplacé ou zoomé la carte, puis clique sur un aérodrome qui s'ajoute au
-  trajet
-- **THEN** le point et le segment apparaissent, et la vue de la carte reste inchangée
+#### Scenario: Aerodrome added by a click
+- **GIVEN** the pilot has moved or zoomed the map
+- **WHEN** the pilot clicks on an aerodrome that is added to the route
+- **THEN** the point and the segment appear, and the map view remains unchanged
 
-#### Scenario: Réinitialisation
-- **WHEN** l'utilisateur réinitialise le vol
-- **THEN** la carte ne montre plus aucun point ni segment du trajet
-- **AND** la carte revient à la vue initiale
+#### Scenario: Flight reset
+- **WHEN** the pilot resets the flight
+- **THEN** the map no longer shows any point or segment of the route
+- **AND** the map returns to its initial view
 
-### Requirement: Attribution des sources
-La carte MUST afficher l'attribution « © OpenStreetMap » des données du fond de carte.
+### Requirement: MAP-005 Source attribution
+The system SHALL display on the map the attribution "© OpenStreetMap" of the base map data.
 
-#### Scenario: Affichage de la carte
-- **WHEN** la carte est affichée
-- **THEN** la mention « © OpenStreetMap » est visible
+#### Scenario: Map displayed
+- **WHEN** the map is displayed
+- **THEN** the text "© OpenStreetMap" is visible
 
-### Requirement: Calcul indépendant de la carte
-L'indisponibilité du fond de carte MUST NOT empêcher le calcul carburant ni le calcul des
-distances indicatives.
+### Requirement: MAP-006 Calculation independent of the map
+While the base map is unavailable, the system SHALL still calculate the fuel and the indicative distances.
 
-#### Scenario: Service de fond de carte en panne
-- **WHEN** les tuiles du fond de carte ne peuvent pas être chargées et que la base d'aérodromes est
-  disponible
-- **THEN** le bilan carburant et les distances indicatives restent calculés
+#### Scenario: Base map service down
+- **GIVEN** the aerodrome database is available
+- **WHEN** the base map tiles cannot be loaded
+- **THEN** the fuel summary and the indicative distances are still calculated
 
-### Requirement: Vue initiale configurable
-À l'ouverture, la carte SHALL montrer la zone définie par le terrain du club et un rayon en km autour
-de lui, quelle que soit la taille de l'écran. Le terrain (code, latitude, longitude) et le rayon
-SHALL être réglables dans la configuration de l'application, sans changer d'autre code. Par défaut,
-le terrain est LFNG (Montpellier - Candillargues) et le rayon 50 km.
+### Requirement: MAP-007 Configurable initial view
+When the application opens, the system SHALL show on the map the area defined by the club aerodrome and a
+radius in km around it, whatever the screen size.
+The system SHALL allow the club aerodrome (code, latitude, longitude) and the radius to be set in the
+application configuration, without changing any other code. By default, the club aerodrome is LFNG
+(Montpellier - Candillargues) and the radius is 50 km.
 
-#### Scenario: Ouverture avec la configuration par défaut
-- **WHEN** l'utilisateur ouvre l'application avec la configuration par défaut
-- **THEN** la carte est centrée sur LFNG et montre au moins 50 km autour, sur téléphone comme sur
-  ordinateur
+#### Scenario: Opening with the default configuration
+- **WHEN** the pilot opens the application with the default configuration
+- **THEN** the map is centred on LFNG and shows at least 50 km around it, on a phone as on a computer
 
-#### Scenario: Configuration modifiée
-- **WHEN** le terrain est réglé sur LFBO (Toulouse) et le rayon sur 30 km
-- **THEN** à l'ouverture, la carte est centrée sur LFBO et montre au moins 30 km autour
+#### Scenario: Configuration changed
+- **GIVEN** the club aerodrome is set to LFBO (Toulouse) and the radius to 30 km
+- **WHEN** the application opens
+- **THEN** the map is centred on LFBO and shows at least 30 km around it
 
-### Requirement: Terrain du club toujours affiché
-Le point et le code du terrain du club SHALL rester affichés à toutes les échelles, mis en évidence
-par rapport aux autres aérodromes. Ils MUST NOT être masqués quand des codes se chevauchent.
+### Requirement: MAP-008 Club aerodrome always displayed
+The system SHALL display the point and the code of the club aerodrome at every map scale, highlighted
+compared with the other aerodromes.
+If codes overlap, then the system SHALL NOT hide the point or the code of the club aerodrome.
 
-#### Scenario: Carte dézoomée
-- **WHEN** l'utilisateur dézoome jusqu'à voir toute la France
-- **THEN** le point et le code de LFNG restent affichés, alors que des codes voisins sont masqués
+#### Scenario: Map zoomed out
+- **WHEN** the pilot zooms out until the whole of France is visible
+- **THEN** the point and the code of LFNG remain displayed, while neighbouring codes are hidden
 
-### Requirement: Affichage des aérodromes de la base
-Quand la base d'aérodromes est disponible, la carte SHALL afficher chaque aérodrome de la base avec
-son code. Les codes qui se chevauchent MUST être masqués, sauf celui du terrain du club. Les
-aérodromes du trajet SHALL rester visibles au-dessus des autres, avec leur style propre. Sur un
-ordinateur, le pointeur SHALL prendre la forme d'un doigt au survol d'un aérodrome.
+### Requirement: MAP-009 Database aerodromes displayed
+While the aerodrome database is available, the system SHALL display on the map each aerodrome of the
+database with its code.
+If codes overlap, then the system SHALL hide them, except the code of the club aerodrome.
+The system SHALL keep the route aerodromes visible above the others, in their own style.
+While the mouse pointer is over an aerodrome on a computer, the system SHALL display it as a pointing hand.
 
-#### Scenario: Base chargée
-- **WHEN** la base d'aérodromes est chargée
-- **THEN** la carte affiche les aérodromes de la base, y compris ceux qui ne sont pas dans le trajet
+#### Scenario: Database loaded
+- **WHEN** the aerodrome database is loaded
+- **THEN** the map displays the aerodromes of the database, including those that are not on the route
 
-#### Scenario: Survol d'un aérodrome
-- **WHEN** l'utilisateur passe la souris sur un aérodrome
-- **THEN** le pointeur prend la forme d'un doigt, et reprend sa forme habituelle hors des aérodromes
+#### Scenario: Pointer over an aerodrome
+- **WHEN** the pilot moves the mouse over an aerodrome
+- **THEN** the pointer becomes a pointing hand, and returns to its usual shape away from the aerodromes
 
-#### Scenario: Base indisponible
-- **WHEN** la base d'aérodromes est indisponible
-- **THEN** la carte n'affiche que les éléments du trajet, et un clic sur la carte ne modifie aucun
-  champ
+#### Scenario: Database unavailable
+- **WHEN** the aerodrome database is unavailable
+- **THEN** the map displays only the elements of the route, and a click on the map changes no field
 
-### Requirement: Remplissage par clic
-Un clic sur un aérodrome absent des champs aérodrome SHALL inscrire son code dans le premier champ
-aérodrome dont le code n'est pas connu de la base, dans l'ordre De 1, Vers 1, De 2, Vers 2, De 3,
-Vers 3, puis terrain de dégagement. Le champ rempli SHALL être traité comme une saisie validée au
-clavier : recalcul, vérification du code et chaînage des étapes.
+### Requirement: MAP-010 Field filled by a click
+When the pilot clicks on an aerodrome that is in none of the aerodrome fields, the system SHALL write its
+code in the first aerodrome field whose code is not in the database, in the order De 1, Vers 1, De 2,
+Vers 2, De 3, Vers 3, then the alternate aerodrome.
+When a field is filled by a click, the system SHALL process it like an input confirmed with the keyboard:
+recalculation, code check and leg chaining.
 
-#### Scenario: Formulaire à l'ouverture
-- **WHEN** les champs aérodrome contiennent « LF » et l'utilisateur clique sur LFMT
-- **THEN** le champ De de l'étape 1 contient LFMT
-- **AND** le champ Vers de l'étape 3 contient LFMT (vol en boucle)
+#### Scenario: Form as opened
+- **GIVEN** the aerodrome fields contain "LF"
+- **WHEN** the pilot clicks on LFMT
+- **THEN** the De field of leg 1 contains LFMT
+- **AND** the Vers field of leg 3 contains LFMT (round trip)
 
-#### Scenario: Construction d'un tour en quatre clics
-- **WHEN** le formulaire est à l'ouverture et l'utilisateur clique successivement sur LFMT, LFNG,
-  LFTW puis LFMV
-- **THEN** l'étape 1 va de LFMT à LFNG, l'étape 2 de LFNG à LFTW, l'étape 3 de LFTW à LFMT
-- **AND** le terrain de dégagement contient LFMV
+#### Scenario: Round trip built in four clicks
+- **GIVEN** the form is as opened
+- **WHEN** the pilot clicks successively on LFMT, LFNG, LFTW then LFMV
+- **THEN** leg 1 goes from LFMT to LFNG, leg 2 from LFNG to LFTW, leg 3 from LFTW to LFMT
+- **AND** the alternate aerodrome contains LFMV
 
-#### Scenario: Code inconnu considéré comme vide
-- **WHEN** le champ De de l'étape 1 contient LFMT, le champ Vers de l'étape 1 contient LFZZ, absent de
-  la base, et l'utilisateur clique sur LFNG
-- **THEN** le champ Vers de l'étape 1 contient LFNG
+#### Scenario: Unknown code treated as empty
+- **GIVEN** the De field of leg 1 contains LFMT and its Vers field contains LFZZ, which is not in the database
+- **WHEN** the pilot clicks on LFNG
+- **THEN** the Vers field of leg 1 contains LFNG
 
-### Requirement: Retrait par clic
-Un clic sur un aérodrome déjà présent dans un ou plusieurs champs aérodrome SHALL remettre chacun de
-ces champs à « LF », y compris quand tous les champs sont remplis. Le retrait MUST NOT modifier les
-autres champs. Une étape ne peut donc pas aller d'un aérodrome à lui-même par des clics.
+### Requirement: MAP-011 Aerodrome removed by a click
+When the pilot clicks on an aerodrome that is already in one or more aerodrome fields, the system SHALL set
+each of these fields back to "LF", even when all the fields are filled, and SHALL NOT change the other
+fields. A leg can therefore not go from an aerodrome to itself through clicks.
 
-#### Scenario: Reclic sur l'arrivée qui vient d'être ajoutée
-- **WHEN** l'étape 1 part de LFMT et l'utilisateur clique deux fois de suite sur LFNG
-- **THEN** le premier clic remplit Vers 1 et De 2 avec LFNG, le second les remet à « LF »
+#### Scenario: Second click on the arrival just added
+- **GIVEN** leg 1 departs from LFMT
+- **WHEN** the pilot clicks twice in a row on LFNG
+- **THEN** the first click fills Vers 1 and De 2 with LFNG, and the second sets them back to "LF"
 
-#### Scenario: Reclic sur le terrain de départ
-- **WHEN** De 1 et Vers 3 contiennent LFMT et l'utilisateur clique sur LFMT
-- **THEN** De 1 et Vers 3 contiennent « LF », et le clic suivant sur un aérodrome remplit De 1
+#### Scenario: Second click on the departure aerodrome
+- **GIVEN** De 1 and Vers 3 contain LFMT
+- **WHEN** the pilot clicks on LFMT
+- **THEN** De 1 and Vers 3 contain "LF", and the next click on an aerodrome fills De 1
 
-#### Scenario: Remplacement d'une escale dans un formulaire plein
-- **WHEN** tous les champs sont remplis, l'étape 1 va de LFMT à LFNG, et l'utilisateur clique sur
-  LFNG puis sur LFMU
-- **THEN** l'étape 1 va de LFMT à LFMU et l'étape 2 part de LFMU
+#### Scenario: Stopover replaced in a full form
+- **GIVEN** all the fields are filled and leg 1 goes from LFMT to LFNG
+- **WHEN** the pilot clicks on LFNG then on LFMU
+- **THEN** leg 1 goes from LFMT to LFMU and leg 2 departs from LFMU
 
-### Requirement: Formulaire plein
-Quand tous les champs aérodrome (De et Vers des trois étapes, terrain de dégagement) contiennent un
-code connu de la base, un clic sur un aérodrome absent de ces champs MUST NOT modifier aucun champ.
+### Requirement: MAP-012 Full form
+While all the aerodrome fields (De and Vers of the three legs, alternate aerodrome) contain a code known in
+the database, when the pilot clicks on an aerodrome that is in none of them, the system SHALL NOT change any
+field.
 
-#### Scenario: Clic sur un formulaire plein
-- **WHEN** tous les champs aérodrome contiennent un code connu et l'utilisateur clique sur un
-  aérodrome qui n'est dans aucun d'eux
-- **THEN** aucun champ n'est modifié et les résultats sont inchangés
+#### Scenario: Click on a full form
+- **GIVEN** all the aerodrome fields contain a known code
+- **WHEN** the pilot clicks on an aerodrome that is in none of them
+- **THEN** no field is changed and the results are unchanged
 
-### Requirement: Tolérance au clic
-Un clic SHALL retenir l'aérodrome de la base le plus proche du point touché, dans une zone d'environ
-20 pixels autour de ce point. Un clic sans aérodrome dans cette zone MUST NOT modifier aucun champ.
+### Requirement: MAP-013 Click tolerance
+When the pilot clicks on the map, the system SHALL select the database aerodrome nearest to the point
+touched, within an area of about 20 pixels around this point.
+If there is no aerodrome in this area, then the system SHALL NOT change any field.
 
-#### Scenario: Clic à côté d'un aérodrome
-- **WHEN** l'utilisateur touche la carte à 8 pixels du point de LFMT, sans autre aérodrome plus proche
-- **THEN** LFMT est retenu
+#### Scenario: Click beside an aerodrome
+- **WHEN** the pilot touches the map 8 pixels from the point of LFMT, with no other aerodrome nearer
+- **THEN** LFMT is selected
 
-#### Scenario: Deux aérodromes proches
-- **WHEN** deux aérodromes sont dans la zone du clic
-- **THEN** le plus proche du point touché est retenu
+#### Scenario: Two aerodromes close together
+- **WHEN** two aerodromes are within the click area
+- **THEN** the one nearest to the point touched is selected
 
-#### Scenario: Clic loin de tout aérodrome
-- **WHEN** l'utilisateur clique sur une zone de la carte sans aérodrome à proximité
-- **THEN** aucun champ n'est modifié
+#### Scenario: Click far from any aerodrome
+- **WHEN** the pilot clicks on an area of the map with no aerodrome nearby
+- **THEN** no field is changed

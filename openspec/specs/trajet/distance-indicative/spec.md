@@ -2,64 +2,70 @@
 
 ## Purpose
 
-Propose une première distance pour chaque étape et pour la diversion, calculée en ligne directe
-entre les aérodromes, que le pilote peut remplacer par sa propre valeur.
+Offers a first distance for each leg and for the diversion, calculated in a straight line between the
+aerodromes, which the pilot can replace with their own value.
 
 ## Requirements
 
-### Requirement: Calcul de la distance directe
-Le système SHALL calculer la distance orthodromique en milles nautiques, arrondie à l'unité, entre
-les deux aérodromes connus de chaque étape et de la diversion. La diversion part de l'arrivée de
-l'étape 3.
+### Requirement: DIST-001 Direct distance calculated
+While the two aerodromes of a leg or of the diversion are known, the system SHALL calculate the great-circle
+distance between them in nautical miles, rounded to the nearest unit. The diversion starts from the arrival
+of leg 3.
 
-#### Scenario: Étape aux deux aérodromes connus
-- **WHEN** les aérodromes de départ et d'arrivée d'une étape sont connus
-- **THEN** le système calcule la distance directe entre eux, en NM arrondis
+#### Scenario: Leg with two known aerodromes
+- **WHEN** the departure and arrival aerodromes of a leg are known
+- **THEN** the system calculates the direct distance between them, in rounded NM
 
-#### Scenario: Aérodrome manquant
-- **WHEN** l'un des deux aérodromes d'une étape est inconnu ou incomplet
-- **THEN** aucune distance directe n'est calculée pour cette étape
+#### Scenario: Missing aerodrome
+- **WHEN** one of the two aerodromes of a leg is unknown or incomplete
+- **THEN** no direct distance is calculated for this leg
 
-### Requirement: Affichage permanent de la distance directe
-Lorsqu'elle est calculée, la distance directe SHALL être affichée à côté du champ distance, que le
-champ soit pré-rempli ou saisi par le pilote.
+### Requirement: DIST-002 Direct distance always displayed
+While a direct distance is calculated, the system SHALL display it beside the distance field, whether the
+field is pre-filled or entered by the pilot.
 
-#### Scenario: Distance remplacée par le pilote
-- **WHEN** le pilote a saisi sa propre distance et que la distance directe est de 42 NM
-- **THEN** l'indication « direct : 42 NM » reste visible à côté du champ
+#### Scenario: Distance replaced by the pilot
+- **GIVEN** the direct distance is 42 NM
+- **WHEN** the pilot has entered their own distance
+- **THEN** the text "direct : 42 NM" remains visible beside the field
 
-### Requirement: Pré-remplissage indicatif
-Tant que le pilote ne l'a pas modifié, le champ distance SHALL recevoir la distance directe, et
-MUST être vidé quand elle n'est plus calculable. Cette valeur sert au calcul carburant comme une
-saisie.
+### Requirement: DIST-003 Indicative pre-filling
+While the pilot has not changed a distance field, the system SHALL fill it with the direct distance, and
+SHALL empty it when the direct distance can no longer be calculated.
+The system SHALL use this value in the fuel calculation like an entered value.
 
-#### Scenario: Saisie des aérodromes
-- **WHEN** le champ n'a pas été modifié par le pilote et que les deux aérodromes deviennent connus
-- **THEN** le champ contient la distance directe et le bilan carburant en tient compte
+#### Scenario: Aerodromes entered
+- **GIVEN** the pilot has not changed the distance field
+- **WHEN** the two aerodromes become known
+- **THEN** the field contains the direct distance and the fuel summary takes it into account
 
-#### Scenario: Aérodrome effacé
-- **WHEN** le champ n'a pas été modifié par le pilote et que l'un des aérodromes devient inconnu
-- **THEN** le champ est vidé
+#### Scenario: Aerodrome erased
+- **GIVEN** the pilot has not changed the distance field
+- **WHEN** one of the aerodromes becomes unknown
+- **THEN** the field is emptied
 
-### Requirement: Remplacement par le pilote
-Dès que le pilote saisit une valeur dans un champ distance, cette valeur MUST NOT être écrasée par
-le calcul, même si les aérodromes changent.
+### Requirement: DIST-004 Distance replaced by the pilot
+While a distance field contains a value entered by the pilot, the system SHALL NOT overwrite it with the
+calculated distance, even when the aerodromes change.
 
-#### Scenario: Changement d'aérodrome après saisie
-- **WHEN** le pilote a saisi 58 NM puis modifie l'aérodrome d'arrivée de l'étape
-- **THEN** le champ conserve 58 NM et la distance directe affichée est mise à jour
+#### Scenario: Aerodrome changed after input
+- **GIVEN** the pilot has entered 58 NM
+- **WHEN** the pilot changes the arrival aerodrome of the leg
+- **THEN** the field keeps 58 NM and the direct distance displayed is updated
 
-### Requirement: Retour à la distance calculée
-Lorsque le pilote a remplacé la distance et qu'une distance directe existe, le système SHALL
-proposer une action qui remet la distance directe dans le champ et réactive le pré-remplissage.
+### Requirement: DIST-005 Return to the calculated distance
+While the pilot has replaced the distance and a direct distance exists, the system SHALL offer an action
+that puts the direct distance back in the field and turns pre-filling on again.
 
-#### Scenario: Retour au calcul
-- **WHEN** le pilote utilise l'action de retour au calcul sur un champ qu'il avait modifié
-- **THEN** le champ reprend la distance directe et suit à nouveau les changements d'aérodromes
+#### Scenario: Return to the calculation
+- **GIVEN** the pilot has changed a distance field
+- **WHEN** the pilot uses the action to return to the calculation
+- **THEN** the field takes the direct distance again and follows aerodrome changes again
 
-### Requirement: Réinitialisation du mode de saisie
-La réinitialisation du vol SHALL remettre tous les champs distance en pré-remplissage indicatif.
+### Requirement: DIST-006 Input mode reset
+When the flight is reset, the system SHALL set all the distance fields back to indicative pre-filling.
 
-#### Scenario: Réinitialisation après saisies manuelles
-- **WHEN** le pilote réinitialise le vol après avoir remplacé des distances
-- **THEN** tous les champs distance sont de nouveau pré-remplis par le calcul
+#### Scenario: Reset after manual input
+- **GIVEN** the pilot has replaced distances
+- **WHEN** the pilot resets the flight
+- **THEN** all the distance fields are pre-filled by the calculation again

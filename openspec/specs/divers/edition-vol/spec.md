@@ -2,36 +2,39 @@
 
 ## Purpose
 
-Permet de repartir d'un vol vierge sans recharger l'application, et d'imprimer le bilan d'emport et
-les indicateurs pilote pour le dossier de vol.
+Lets the pilot start again from a blank flight without reloading the application, and print the fuel summary
+and the pilot indicators for the flight file.
 
 ## Requirements
 
-### Requirement: Confirmation de la réinitialisation
-Le bouton « Réinitialiser le vol » SHALL demander confirmation dans une boîte de dialogue intégrée à
-la page, avec les choix « Annuler » et « Réinitialiser ». Annuler ou cliquer hors de la boîte MUST
-NOT modifier le vol.
+### Requirement: FLIGHT-001 Reset confirmation
+When the pilot clicks on the "Réinitialiser le vol" button, the system SHALL ask for confirmation in a dialog
+box within the page, with the choices "Annuler" and "Réinitialiser".
+When the pilot cancels or clicks outside the dialog box, the system SHALL NOT change the flight.
 
-#### Scenario: Réinitialisation annulée
-- **WHEN** le pilote clique sur « Réinitialiser le vol » puis sur « Annuler »
-- **THEN** tous les champs gardent leur valeur
+#### Scenario: Reset cancelled
+- **WHEN** the pilot clicks on "Réinitialiser le vol" then on "Annuler"
+- **THEN** all the fields keep their value
 
-### Requirement: Effet de la réinitialisation
-Une fois confirmée, la réinitialisation SHALL remettre « LF » dans les champs De, Vers et terrain de
-dégagement, vider les distances et les vitesses sol des étapes et de la diversion, et remettre les
-aléas à 10 %. L'avion, la marge CDB, le choix jour/nuit et la quantité à bord MUST rester inchangés.
+### Requirement: FLIGHT-002 Effect of the reset
+When the pilot confirms the reset, the system SHALL set the De, Vers and alternate aerodrome fields back to
+"LF", empty the distances and the ground speeds of the legs and of the diversion, and set the contingency
+back to 10%.
+When the pilot confirms the reset, the system SHALL NOT change the aircraft, the PIC margin, the day/night
+choice or the fuel on board.
 
-#### Scenario: Réinitialisation confirmée
-- **WHEN** le pilote confirme la réinitialisation d'un vol saisi sur F-HFNG avec une marge de 20 min
-- **THEN** les aérodromes valent « LF », les distances et vitesses sol sont vides, les aléas 10 %
-- **AND** F-HFNG et la marge de 20 min sont conservés
+#### Scenario: Reset confirmed
+- **GIVEN** a flight entered on F-HFNG with a margin of 20 min
+- **WHEN** the pilot confirms the reset
+- **THEN** the aerodromes are "LF", the distances and ground speeds are empty, the contingency is 10%
+- **AND** F-HFNG and the margin of 20 min are kept
 
-### Requirement: Impression du bilan
-Le bouton « Imprimer le bilan » SHALL ouvrir l'impression du navigateur. La page imprimée SHALL ne
-contenir que le titre et ses lignes de référence (NCO.OP.125, objectif), le bilan d'emport et les
-indicateurs pilote avec le verdict, sans boutons.
+### Requirement: FLIGHT-003 Summary printed
+When the pilot clicks on the "Imprimer le bilan" button, the system SHALL open the browser print dialog.
+The system SHALL include in the printed page only the title and its reference lines (NCO.OP.125, objective),
+the fuel summary and the pilot indicators with the verdict, without buttons.
 
-#### Scenario: Impression
-- **WHEN** le pilote clique sur « Imprimer le bilan »
-- **THEN** l'aperçu d'impression montre le titre, sa référence, le bilan et les indicateurs pilote
-- **AND** la carte, les étapes et les boutons n'y figurent pas
+#### Scenario: Printing
+- **WHEN** the pilot clicks on "Imprimer le bilan"
+- **THEN** the print preview shows the title, its reference, the fuel summary and the pilot indicators
+- **AND** the map, the legs and the buttons are not in it

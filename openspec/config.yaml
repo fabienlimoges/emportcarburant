@@ -1,9 +1,22 @@
 schema: spec-driven
 
 context: |
-  Language: fr
-  All artifacts must be written in fr.
-  Keep OpenSpec structural headings and SHALL/MUST keywords in English.
+  Language: en
+  All artifacts must be written in English.
+  Texts displayed by the application stay in French, quoted as they appear.
+
+  Requirements follow EARS, with "the system" as subject and SHALL / SHALL NOT:
+  When = an event or an action, While = a lasting condition, If ... then = an error or an exception.
+  Each requirement title starts with a unique identifier, for example "FLEET-001 Club fleet listed".
+  Never renumber or reuse an identifier.
+  Each scenario step is on a single line, so that it can be turned into Gherkin.
+
+  Glossary (French term in the application -> term in the specs):
+  étape -> leg; terrain de dégagement -> alternate aerodrome; vitesse sol -> ground speed;
+  aléas -> contingency; roulage -> taxi; intégration -> circuit joining; forfait -> allowance;
+  réserve finale -> final reserve; marge CDB -> PIC margin (pilot-in-command);
+  suppléments -> additional fuel; bilan d'emport -> fuel summary; emport requis -> required fuel;
+  quantité à bord -> fuel on board; carburant inutilisable -> unusable fuel; autonomie -> endurance.
 skillsScope: project
 
 # Per-artifact rules (optional)

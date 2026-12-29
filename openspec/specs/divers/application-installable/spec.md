@@ -2,28 +2,28 @@
 
 ## Purpose
 
-Permet d'installer l'outil sur l'écran d'accueil d'une tablette, d'un téléphone ou d'un ordinateur
-et de l'ouvrir comme une application, sans barre de navigateur.
+Lets the pilot install the tool on the home screen of a tablet, a phone or a computer and open it like an
+application, without a browser bar.
 
 ## Requirements
 
-### Requirement: Installation sur l'écran d'accueil
-L'application SHALL pouvoir être ajoutée à l'écran d'accueil avec son propre nom et sa propre icône.
+### Requirement: APP-001 Installation on the home screen
+The system SHALL allow the application to be added to the home screen with its own name and its own icon.
 
-#### Scenario: Ajout depuis Safari sur iPad
-- **WHEN** l'utilisateur choisit « Sur l'écran d'accueil » dans Safari
-- **THEN** une icône de l'application apparaît avec le nom de l'outil
+#### Scenario: Added from Safari on iPad
+- **WHEN** the pilot chooses "Sur l'écran d'accueil" in Safari
+- **THEN** an icon of the application appears with the name of the tool
 
-### Requirement: Ouverture en plein écran
-Lancée depuis l'écran d'accueil, l'application SHALL s'ouvrir sans l'interface du navigateur.
+### Requirement: APP-002 Full-screen opening
+When the application is launched from the home screen, the system SHALL open it without the browser interface.
 
-#### Scenario: Lancement depuis l'icône
-- **WHEN** l'utilisateur touche l'icône installée
-- **THEN** l'application s'ouvre sans barre d'adresse
+#### Scenario: Launch from the icon
+- **WHEN** the pilot touches the installed icon
+- **THEN** the application opens without an address bar
 
-### Requirement: Accès par l'ancienne adresse
-L'ancienne adresse `emport-carburant.html` MUST rediriger vers l'application.
+### Requirement: APP-003 Access through the old address
+When the old address `emport-carburant.html` is opened, the system SHALL redirect to the application.
 
-#### Scenario: Favori existant
-- **WHEN** l'utilisateur ouvre un favori pointant vers l'ancienne adresse
-- **THEN** il arrive sur l'application
+#### Scenario: Existing bookmark
+- **WHEN** the pilot opens a bookmark that points to the old address
+- **THEN** the application is displayed

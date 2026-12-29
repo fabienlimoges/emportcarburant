@@ -2,35 +2,36 @@
 
 ## Purpose
 
-Calcule pour chaque étape le temps total et le carburant nécessaire, à partir de la distance, de la
-vitesse sol, des forfaits roulage et intégration, de la consommation de l'avion et des aléas.
+Calculates for each leg the total time and the fuel needed, from the distance, the ground speed, the taxi
+and circuit joining allowances, the aircraft consumption and the contingency.
 
 ## Requirements
 
-### Requirement: Temps d'une étape
-Le temps d'une étape SHALL être la somme d'un forfait roulage de 5 min, du temps de vol (distance /
-vitesse sol × 60, en minutes) et d'un forfait intégration de 10 min. Sans vitesse sol positive, le
-temps de vol SHALL valoir 0 min. Les forfaits SHALL être rappelés dans les paramètres généraux.
+### Requirement: LEGFUEL-001 Leg time
+The system SHALL calculate the time of a leg as the sum of a taxi allowance of 5 min, the flight time
+(distance / ground speed × 60, in minutes) and a circuit joining allowance of 10 min.
+If the ground speed is not positive, then the system SHALL use a flight time of 0 min.
+The system SHALL recall these allowances in the general parameters.
 
-#### Scenario: Étape de 100 NM à 100 kt
-- **WHEN** une étape fait 100 NM à 100 kt
-- **THEN** son temps total vaut 75 min (5 + 60 + 10)
+#### Scenario: Leg of 100 NM at 100 kt
+- **WHEN** a leg is 100 NM at 100 kt
+- **THEN** its total time is 75 min (5 + 60 + 10)
 
-### Requirement: Carburant d'une étape
-Le carburant de base d'une étape SHALL valoir temps total / 60 × consommation horaire. Les aléas SHALL
-valoir le carburant de base × le pourcentage d'aléas de l'étape. Le carburant de l'étape SHALL être la
-somme des deux.
+### Requirement: LEGFUEL-002 Leg fuel
+The system SHALL calculate the base fuel of a leg as total time / 60 × hourly consumption.
+The system SHALL calculate the contingency fuel as the base fuel × the contingency percentage of the leg.
+The system SHALL calculate the fuel of the leg as the sum of the two.
 
-#### Scenario: Étape de 75 min sur F-BUPS avec 10 % d'aléas
-- **WHEN** une étape dure 75 min sur F-BUPS (32 L/h) avec 10 % d'aléas
-- **THEN** le carburant de base vaut 40,0 L, les aléas 4,0 L et le carburant de l'étape 44,0 L
+#### Scenario: Leg of 75 min on F-BUPS with 10% contingency
+- **WHEN** a leg lasts 75 min on F-BUPS (32 L/h) with 10% contingency
+- **THEN** the base fuel is 40.0 L, the contingency fuel 4.0 L and the fuel of the leg 44.0 L
 
-### Requirement: Présentation d'une étape
-Chaque étape SHALL afficher son temps total et son carburant, une barre de temps répartie en roulage,
-vol et intégration avec une légende en minutes et en litres, et la ligne « Conso … + aléas … % (…) =
-… ». Les volumes SHALL être affichés au dixième de litre avec une virgule décimale.
+### Requirement: LEGFUEL-003 Leg display
+The system SHALL display for each leg its total time and its fuel, a time bar divided into taxi, flight and
+circuit joining with a legend in minutes and in litres, and the line "Conso … + aléas … % (…) = …".
+The system SHALL display volumes to a tenth of a litre with a decimal comma.
 
-#### Scenario: Détail affiché
-- **WHEN** une étape dure 75 min pour 44,0 L sur F-BUPS avec 10 % d'aléas
-- **THEN** l'en-tête de l'étape affiche « 75 min · 44,0 L »
-- **AND** la ligne de détail affiche « Conso 40,0 L + aléas 10 % (4,0 L) = 44,0 L »
+#### Scenario: Details displayed
+- **WHEN** a leg lasts 75 min for 44.0 L on F-BUPS with 10% contingency
+- **THEN** the heading of the leg displays "75 min · 44,0 L"
+- **AND** the detail line displays "Conso 40,0 L + aléas 10 % (4,0 L) = 44,0 L"

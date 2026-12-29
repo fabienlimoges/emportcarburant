@@ -10,21 +10,21 @@ const OUT = "dist/specs";
 // Reading order and titles. A path is either a domain folder (heading only) or a spec.
 // Specs missing from this list are appended at the end under their id.
 const SECTIONS = [
-  ["flotte", "Flotte"],
-  ["trajet", "Trajet"],
-  ["trajet/saisie-etapes", "Saisie des étapes"],
-  ["trajet/distance-indicative", "Distance indicative"],
-  ["trajet/carte", "Carte du trajet"],
-  ["carburant", "Carburant"],
-  ["carburant/consommation-etape", "Consommation par étape"],
-  ["carburant/supplements-etape-3", "Suppléments de l'étape 3"],
-  ["carburant/bilan-emport", "Bilan d'emport"],
-  ["indicateurs-pilote", "Indicateurs pilote"],
-  ["referentiel-aerodromes", "Référentiel des aérodromes"],
-  ["divers", "Divers"],
-  ["divers/edition-vol", "Réinitialisation et impression"],
-  ["divers/theme", "Thème clair / sombre"],
-  ["divers/application-installable", "Application installable"],
+  ["flotte", "Fleet"],
+  ["trajet", "Route"],
+  ["trajet/saisie-etapes", "Leg input"],
+  ["trajet/distance-indicative", "Indicative distance"],
+  ["trajet/carte", "Route map"],
+  ["carburant", "Fuel"],
+  ["carburant/consommation-etape", "Leg consumption"],
+  ["carburant/supplements-etape-3", "Additional fuel for leg 3"],
+  ["carburant/bilan-emport", "Fuel summary"],
+  ["indicateurs-pilote", "Pilot indicators"],
+  ["referentiel-aerodromes", "Aerodrome database"],
+  ["divers", "Miscellaneous"],
+  ["divers/edition-vol", "Reset and printing"],
+  ["divers/theme", "Light / dark theme"],
+  ["divers/application-installable", "Installable application"],
 ];
 
 const specIds = readdirSync(ROOT, { recursive: true })
@@ -43,9 +43,9 @@ function specBody(id){
 }
 
 const out = [
-  "# Spécifications — Emport carburant",
+  "# Specifications — Emport carburant",
   "",
-  "Ce que fait [l'application](../), d'après les specs du dépôt.",
+  "What [the application](../) does, according to the specs in the repository.",
   "",
 ];
 
@@ -65,10 +65,10 @@ for (const [path, title] of sections) {
 
 mkdirSync(OUT, { recursive: true });
 writeFileSync(`${OUT}/index.html`, `<!doctype html>
-<html lang="fr">
+<html lang="en">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Spécifications — Emport carburant</title>
+<title>Specifications — Emport carburant</title>
 <style>
   :root { color-scheme: light dark; }
   body { max-width: 46rem; margin: 2rem auto; padding: 0 1rem; font: 1rem/1.6 system-ui, sans-serif; }
