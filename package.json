@@ -8,8 +8,8 @@
     "preview": "vite preview",
     "test": "node --test",
     "specs:doc": "node scripts/specs-doc.js",
-    "specs:gherkin": "node scripts/specs-gherkin.js flotte",
-    "test:e2e": "npm run specs:gherkin && bddgen && playwright test"
+    "specs:gherkin": "node scripts/specs-gherkin.js",
+    "test:e2e": "e2e() { npm run specs:gherkin -- \"$@\" && bddgen && playwright test; }; e2e"
   },
   "devDependencies": {
     "@fission-ai/openspec": "^2.4.1",
