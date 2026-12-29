@@ -1,9 +1,11 @@
-// Builds openspec/docs/specs.md: every main spec of openspec/specs in one read-only document,
+// Builds dist/specs/index.html: every main spec of openspec/specs in one page, published with the app,
 // in the reading order below, with numbered sections and without scenarios.
-import { readdirSync, readFileSync, writeFileSync, existsSync } from "node:fs";
+// Run it after the app build, which empties dist.
+import { readdirSync, readFileSync, writeFileSync, existsSync, mkdirSync } from "node:fs";
+import { marked } from "marked";
 
 const ROOT = "openspec/specs";
-const OUT = "openspec/docs/specs.md";
+const OUT = "dist/specs";
 
 // Reading order and titles. A path is either a domain folder (heading only) or a spec.
 // Specs missing from this list are appended at the end under their id.
@@ -43,8 +45,7 @@ function specBody(id){
 const out = [
   "# Spécifications — Emport carburant",
   "",
-  "> Document généré par `npm run specs:doc` depuis `openspec/specs/`. Ne pas l'éditer :",
-  "> les specs se modifient par un change OpenSpec.",
+  "Ce que fait [l'application](../), d'après les specs du dépôt.",
   "",
 ];
 
@@ -62,5 +63,17 @@ for (const [path, title] of sections) {
   out.push(specBody(path).replace(/^(#+) /gm, (_, h) => "#".repeat(Math.min(h.length + level - 1, 6)) + " "), "");
 }
 
-writeFileSync(OUT, out.join("\n"));
-console.log(`${OUT} : ${specIds.length} specs`);
+mkdirSync(OUT, { recursive: true });
+writeFileSync(`${OUT}/index.html`, `<!doctype html>
+<html lang="fr">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spécifications — Emport carburant</title>
+<style>
+  :root { color-scheme: light dark; }
+  body { max-width: 46rem; margin: 2rem auto; padding: 0 1rem; font: 1rem/1.6 system-ui, sans-serif; }
+  h2 { margin-top: 3rem; border-bottom: 1px solid; }
+</style>
+${marked.parse(out.join("\n"))}</html>
+`);
+console.log(`${OUT}/index.html : ${specIds.length} specs`);
