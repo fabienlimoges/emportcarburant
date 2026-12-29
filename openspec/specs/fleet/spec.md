@@ -1,4 +1,4 @@
-# flotte Specification
+# fleet Specification
 
 ## Purpose
 

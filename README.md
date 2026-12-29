@@ -89,11 +89,11 @@ numérotées, sans les scénarios. L'ordre et les titres se règlent dans `scrip
 (`SECTIONS`) ; une spec absente de cette liste est ajoutée à la fin sous son identifiant.
 
 ```bash
-npm run test:e2e -- flotte
+npm run test:e2e -- fleet
 ```
 
-Lance les scénarios des specs données en argument dans l'application, avec le Chrome installé. Seule `flotte` a
-ses step definitions (`e2e/flotte.steps.js`) pour l'instant.
+Lance les scénarios des specs données en argument dans l'application, avec le Chrome installé. Seule `fleet` a
+ses step definitions (`e2e/fleet.steps.js`) pour l'instant.
 
 ## Déploiement
 

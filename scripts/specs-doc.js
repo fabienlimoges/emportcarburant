@@ -10,7 +10,7 @@ const OUT = "dist/specs";
 // Reading order and titles. A path is either a domain folder (heading only) or a spec.
 // Specs missing from this list are appended at the end under their id.
 const SECTIONS = [
-  ["flotte", "Fleet"],
+  ["fleet", "Fleet"],
   ["trajet", "Route"],
   ["trajet/saisie-etapes", "Leg input"],
   ["trajet/distance-indicative", "Indicative distance"],
