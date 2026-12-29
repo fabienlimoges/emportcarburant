@@ -77,21 +77,29 @@ Le comportement attendu est décrit avec [OpenSpec](https://github.com/Fission-A
 specs par domaine dans `openspec/specs/`, évolutions en cours dans `openspec/changes/`,
 idées à traiter dans `openspec/backlog.md`.
 
+Toutes les specs se lisent en une page, publiée avec l'application :
+https://fabienlimoges.github.io/emportcarburant/specs/
+
 ```bash
 npm run specs:doc
 ```
 
-Génère `openspec/docs/specs.md` : toutes les specs en un seul document de lecture, dans un
-ordre fixé, avec des sections numérotées et sans les scénarios. Ne pas le modifier
-à la main, le régénérer après l'archivage d'un change. L'ordre et les titres se
-règlent dans `scripts/specs-doc.js` (`SECTIONS`) ; une spec absente de cette liste
-est ajoutée à la fin sous son identifiant.
+Génère cette page dans `dist/specs/`, à lancer après `npm run build` : un ordre fixé, des sections
+numérotées, sans les scénarios. L'ordre et les titres se règlent dans `scripts/specs-doc.js`
+(`SECTIONS`) ; une spec absente de cette liste est ajoutée à la fin sous son identifiant.
+
+```bash
+npm run test:e2e
+```
+
+Lance les scénarios de la spec `flotte` dans l'application, avec le Chrome installé.
 
 ## Déploiement
 
-Le workflow `.github/workflows/deploy.yml` teste, construit et publie `dist/`
+Le workflow `.github/workflows/deploy.yml` teste, construit et publie `dist/` (application et specs)
 sur GitHub Pages à chaque push sur `main` (ou à la main depuis l'onglet
-Actions). Prérequis, une seule fois : dans les réglages du dépôt, **Pages →
+Actions). Sur une pull request, il teste et construit sans publier.
+Prérequis, une seule fois : dans les réglages du dépôt, **Pages →
 Source → GitHub Actions**.
 
 ## Configurer la flotte

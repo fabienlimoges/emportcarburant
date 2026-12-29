@@ -3,6 +3,7 @@ name: Deploy to GitHub Pages
 on:
   push:
     branches: [main]
+  pull_request:
   workflow_dispatch:
 
 permissions:
@@ -11,7 +12,8 @@ permissions:
   id-token: write
 
 concurrency:
-  group: pages
+  # One group per branch or PR: a PR run must not cancel a deployment
+  group: pages-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
@@ -25,11 +27,15 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm test
+      - run: npm run test:e2e
       - run: npm run build
+      - run: npm run specs:doc
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
   deploy:
+    # A PR is only tested and built
+    if: github.event_name != 'pull_request'
     needs: build
     runs-on: ubuntu-latest
     environment:
