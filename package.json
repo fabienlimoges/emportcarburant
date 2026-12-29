@@ -7,9 +7,11 @@
     "build": "vite build",
     "preview": "vite preview",
     "test": "node --test",
-    "specs:doc": "node scripts/specs-doc.js"
+    "specs:doc": "node scripts/specs-doc.js",
+    "specs:gherkin": "node scripts/specs-gherkin.js flotte"
   },
   "devDependencies": {
+    "@fission-ai/openspec": "^2.4.1",
     "vite": "^8.4.4"
   },
   "dependencies": {

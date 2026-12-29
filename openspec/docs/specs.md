@@ -7,19 +7,24 @@
 
 ### Purpose
 
-Permet de choisir l'avion du vol parmi la flotte du club et fournit au calcul ses caractéristiques
-issues du manuel de vol : consommation horaire, carburant inutilisable et capacité des réservoirs.
+Lets the pilot choose the aircraft of the flight among the club fleet, and provides the calculation with
+its characteristics from the flight manual: hourly consumption, unusable fuel and tank capacity.
 
 ### Requirements
 
-#### Requirement: Choix de l'avion
-Le système SHALL proposer dans le champ « Avion » les immatriculations de la flotte du club, définie
-dans l'application, et SHALL sélectionner le premier avion de la flotte à l'ouverture.
+#### Requirement: FLEET-001 Club fleet listed
+The system SHALL list the aircraft of the club fleet with their registration number.
 
-#### Requirement: Caractéristiques de l'avion
-Le système SHALL afficher en lecture seule la consommation horaire (L/h), le carburant inutilisable
-(L) et la capacité des réservoirs (L) de l'avion sélectionné, et SHALL utiliser ces valeurs dans tous
-les calculs.
+#### Requirement: FLEET-002 Default aircraft
+When the application opens, the system SHALL select the first aircraft of the club fleet.
+
+#### Requirement: FLEET-003 Aircraft characteristics displayed
+When the pilot selects an aircraft, the system SHALL display its hourly consumption, its unusable fuel and
+its tank capacity as read-only values.
+
+#### Requirement: FLEET-004 Results recalculated
+When the pilot selects an aircraft, the system SHALL recalculate every result with the characteristics of
+that aircraft.
 
 ## 2. Trajet
 
