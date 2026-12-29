@@ -98,7 +98,8 @@ Lance les scénarios de la spec `flotte` dans l'application, avec le Chrome inst
 
 Le workflow `.github/workflows/deploy.yml` teste, construit et publie `dist/` (application et specs)
 sur GitHub Pages à chaque push sur `main` (ou à la main depuis l'onglet
-Actions). Prérequis, une seule fois : dans les réglages du dépôt, **Pages →
+Actions). Sur une pull request, il teste et construit sans publier.
+Prérequis, une seule fois : dans les réglages du dépôt, **Pages →
 Source → GitHub Actions**.
 
 ## Configurer la flotte
