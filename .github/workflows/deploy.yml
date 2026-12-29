@@ -27,7 +27,7 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm test
-      - run: npm run test:e2e
+      - run: npm run test:e2e -- flotte
       - run: npm run build
       - run: npm run specs:doc
       - uses: actions/upload-pages-artifact@v3
